@@ -66,14 +66,18 @@ export function PageHero({
       {image ? (
         <>
           {/* Dekoratif: judul di atasnya sudah menyampaikan isi halaman, jadi
-              alt kosong — bukan alt duplikat yang dibacakan dua kali. */}
+              alt kosong — bukan alt duplikat yang dibacakan dua kali.
+              `enter-settle` menurunkan skala 1,04 → 1 selama 0,9 detik: foto
+              seperti mengendap pada tempatnya, bukan melompat muncul. Durasi
+              paling panjang di halaman sengaja diberikan ke lapisan paling
+              belakang supaya teks di atasnya terbaca lebih dulu. */}
           <Image
             src={image.src}
             alt=""
             fill
             priority
             sizes="100vw"
-            className="-z-10 object-cover"
+            className="enter-settle -z-10 object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(16,26,69,.95)_0%,rgba(16,26,69,.64)_100%)]" />
         </>
@@ -81,12 +85,18 @@ export function PageHero({
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(155deg,#1B2A6B_0%,#101A45_100%)]" />
       )}
 
+      {/* Masuk bertingkat, murni CSS (kelas `.enter-fade` + `.delay-*` di
+          globals.css). Tanpa framer-motion, jadi pembuka 18 halaman ini
+          tetap Server Component — nol JavaScript terkirim untuk animasi
+          yang tampil paling awal dan paling sering dilihat. */}
       <div className="container-hp relative">
-        <Breadcrumbs items={crumbs} />
+        <div className="enter-fade">
+          <Breadcrumbs items={crumbs} />
+        </div>
 
         <p
           className={cn(
-            "eyebrow-hp mt-5 text-champagne",
+            "enter-fade delay-1 eyebrow-hp mt-5 text-champagne",
             isStatement && "flex items-center gap-2.5"
           )}
         >
@@ -101,7 +111,7 @@ export function PageHero({
 
         <h1
           className={cn(
-            "font-display mt-4 max-w-[19ch] leading-[1.06] font-medium tracking-[-0.012em]",
+            "enter-fade delay-2 font-display mt-4 max-w-[19ch] leading-[1.06] font-medium tracking-[-0.012em]",
             isEditorial || isStatement
               ? "text-[32px] sm:text-[44px] md:text-[54px]"
               : "text-[30px] sm:text-[40px] md:text-[50px]"
@@ -111,19 +121,23 @@ export function PageHero({
         </h1>
 
         {description && (
-          <p className="mt-4.5 max-w-[36em] text-[16.5px] leading-[1.65] text-white/80 md:text-[18px]">
+          <p className="enter-fade delay-3 mt-4.5 max-w-[36em] text-[16.5px] leading-[1.65] text-white/80 md:text-[18px]">
             {description}
           </p>
         )}
 
-        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        {actions && (
+          <div className="enter-fade delay-4 mt-8 flex flex-wrap gap-3">
+            {actions}
+          </div>
+        )}
 
         {showMeta && (
-          <dl className="mt-7 flex flex-wrap gap-2.5">
+          <dl className="enter-fade delay-4 mt-7 flex flex-wrap gap-2.5">
             {meta?.map((item) => (
               <div
                 key={item.label}
-                className="rounded-full border border-white/16 bg-white/8 px-4 py-2"
+                className="rounded-full border border-white/16 bg-white/8 px-4 py-2 transition-colors duration-200 hover:border-champagne/40 hover:bg-white/12"
               >
                 <dt className="inline text-[12px] font-semibold text-white/60">
                   {item.label}

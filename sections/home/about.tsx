@@ -26,7 +26,7 @@ export function About() {
 
   return (
     <section className="pad-tight">
-      <div className="container-hp grid gap-12 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-16">
+      <div className="reveal container-hp grid gap-12 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-16">
         <div className="relative">
           <div className="relative aspect-4/3 w-full overflow-hidden rounded-r-[20px]">
             <Image

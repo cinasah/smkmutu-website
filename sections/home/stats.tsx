@@ -25,6 +25,11 @@ const stats = [
   },
 ] as const;
 
+// Sengaja TANPA `.reveal`: section ini duduk tepat di bawah lipatan. Animasi
+// gulir `view()` memetakan opasitas ke posisi elemen, jadi elemen yang sudah
+// separuh terlihat saat halaman dibuka akan berhenti di opasitas separuh
+// sampai pengguna menggulir — terlihat seperti bug, bukan animasi. Reveal
+// hanya dipasang pada section yang pasti berada jauh di bawah lipatan.
 export function Stats() {
   return (
     <section className="container-hp pt-16 md:pt-24">

@@ -25,8 +25,13 @@ import type {
  * Yang berubah dari versi lama: `rounded-sm` → `rounded-2xl` (18px), token
  * `primary-*`/`gold-*` → `navy-*`/`bronze`/`champagne`.
  */
+/* Angkatan hover dinaikkan dari -translate-y-0.5 (2px) ke -translate-y-1
+   (4px) dan warna tepinya ikut menggelap. 2px terlalu halus untuk terbaca
+   sebagai respons — kartu tampak bergeser tak sengaja, bukan menyambut
+   kursor. `border-color` masuk ke daftar properti yang ditransisikan supaya
+   tepi dan bayangan bergerak bersamaan, bukan tepinya melompat duluan. */
 const CARD_SHELL =
-  "rounded-2xl border border-line bg-white transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-14px_rgba(16,26,69,0.22)]";
+  "rounded-2xl border border-line bg-white transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 hover:border-navy-900/15 hover:shadow-[0_22px_40px_-16px_rgba(16,26,69,0.26)]";
 
 /* ------------------------------------------------------------------ */
 

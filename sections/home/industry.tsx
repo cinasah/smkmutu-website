@@ -46,7 +46,7 @@ export function IndustryPartnersSection() {
       data-surface="dark"
       aria-labelledby="industri-title"
     >
-      <div className="container-hp">
+      <div className="reveal container-hp">
         <p className="eyebrow-hp text-champagne">Kelas industri</p>
         <h2
           id="industri-title"

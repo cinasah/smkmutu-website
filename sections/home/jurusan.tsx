@@ -62,23 +62,28 @@ export function JurusanSection() {
           </Link>
         </div>
 
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
+        <div className="reveal-stagger mt-9 grid gap-5 md:grid-cols-3">
           {featured.map((m) => {
             const photo = REAL_PHOTOS[m.slug];
             return (
               <Link
                 key={m.slug}
                 href={`/jurusan/${m.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-line bg-white transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-14px_rgba(16,26,69,0.22)]"
+                className="group block overflow-hidden rounded-2xl border border-line bg-white transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 hover:border-navy-900/15 hover:shadow-[0_22px_40px_-16px_rgba(16,26,69,0.26)]"
               >
                 {photo ? (
-                  <div className="relative aspect-3/2 w-full">
+                  <div className="relative aspect-3/2 w-full overflow-hidden">
+                    {/* Foto membesar 1,04 saat kartunya di-hover — cukup untuk
+                        terasa merespons, belum cukup untuk melunakkan detail.
+                        Durasinya (500ms) sengaja jauh lebih lambat daripada
+                        angkatan kartunya (250ms) supaya keduanya tidak
+                        bergerak seirama dan terbaca seperti satu lompatan. */}
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                 ) : (
@@ -88,7 +93,7 @@ export function JurusanSection() {
                   <div className="eyebrow-hp text-[11.5px] text-bronze">
                     {FIELD_LABELS[m.slug]}
                   </div>
-                  <div className="mt-2 text-[18px] leading-tight font-extrabold text-navy-900">
+                  <div className="mt-2 text-[18px] leading-tight font-extrabold text-navy-900 transition-colors duration-200 group-hover:text-bronze">
                     {m.name}
                   </div>
                   <div className="mt-2 text-[13px] font-semibold tracking-wide text-slate-blue">

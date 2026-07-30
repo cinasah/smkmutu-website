@@ -124,13 +124,13 @@ export function Footer() {
               ))}
               <li className="flex gap-3">
                 <Phone className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-champagne">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors duration-200 hover:text-champagne">
                   {site.phone}
                 </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
-                <a href={`mailto:${site.email}`} className="hover:text-champagne">
+                <a href={`mailto:${site.email}`} className="transition-colors duration-200 hover:text-champagne">
                   {site.email}
                 </a>
               </li>
@@ -145,7 +145,7 @@ export function Footer() {
           </p>
           <p>
             {site.accreditation} · NPSN {site.npsn} ·{" "}
-            <Link href="/faq" className="hover:text-champagne">
+            <Link href="/faq" className="transition-colors duration-200 hover:text-champagne">
               Kebijakan Privasi
             </Link>
           </p>

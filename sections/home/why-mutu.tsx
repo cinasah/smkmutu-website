@@ -47,7 +47,7 @@ const cards = [
 export function WhyMutu() {
   return (
     <section className="pad-normal">
-      <div className="container-hp">
+      <div className="reveal container-hp">
         <p className="eyebrow-hp text-bronze">Kenapa SMK Mutu</p>
         <h2 className="font-display mt-3.5 max-w-2xl text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-navy-900 md:text-[36px]">
           Empat hal yang membentuk cara kami mendidik

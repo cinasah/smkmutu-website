@@ -22,7 +22,7 @@ export function AchievementsSection() {
 
   return (
     <section className="band-navy">
-      <div className="container-hp grid gap-12 py-16 md:grid-cols-[5fr_7fr] md:items-center md:py-24">
+      <div className="reveal container-hp grid gap-12 py-16 md:grid-cols-[5fr_7fr] md:items-center md:py-24">
         <div>
           <p className="eyebrow-hp text-champagne">Prestasi</p>
           <h2 className="font-display mt-3.5 text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-white md:text-[36px]">

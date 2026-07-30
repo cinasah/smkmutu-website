@@ -3,6 +3,7 @@ import Link from "next/link";
 import { photos } from "@/lib/media";
 import { founding } from "@/lib/data/school-record";
 import { majors } from "@/lib/data/majors";
+import { heroFacts } from "@/lib/data/home";
 
 /**
  * SECTION 1 — HERO. Rebuilt against `_design_import/Home.dc.html`.
@@ -12,25 +13,42 @@ import { majors } from "@/lib/data/majors";
  * photo again, under a navy gradient scrim, matching the client's new
  * navy/gold direction.
  *
- * Copy changes from the design file, and why:
- * - Design's eyebrow reads "SPMB 2026/2027 · Gelombang 1 dibuka sampai 30
- *   September" — a specific wave + cutoff date. `lib/data/school-record.ts`
- *   only has a sourced cycle for 2025/2026 (Gelombang II ended 13 Jul
- *   2025), nothing for 2026/2027. Asserting a live "open until" date with no
- *   source behind it is exactly the fabrication CLAUDE.md prohibits, so the
- *   eyebrow uses only what's verified: founding year + location.
- * - Design's h1 "Sekolah kejuruan rujukan nasional di Malang Selatan"
- *   asserts a "national reference school" title. That specific title
- *   ("SMK Rujukan Nasional") appears in the design's OWN embedded fake
- *   achievements list (Home Masthead.dc.html script), not in
- *   `lib/data/achievements.ts` — it was deliberately left out of that file
- *   when fabricated entries were purged (see that file's header note).
- *   Replaced with `site.tagline`, which already carries a verified source.
- * - Lead paragraph keeps the design's structure but only the parts with a
- *   source: major count (dynamic, not hardcoded "14"), accreditation, and
- *   industry classes are all backed by `lib/data/*.ts`.
+ * Copy decisions, corrected 30 Jul 2026 after a client review caught two
+ * mistakes in the previous pass (one real, one not):
+ *
+ * - Eyebrow — CORRECT, kept as-is. Design reads "SPMB 2026/2027 · Gelombang
+ *   1 dibuka sampai 30 September", a specific wave + cutoff date.
+ *   `lib/data/school-record.ts` only sources a 2025/2026 cycle (Gelombang II
+ *   ended 13 Jul 2025), nothing for 2026/2027 — no wave number, no deadline.
+ *   Asserting a live "open until" date with nothing behind it is exactly the
+ *   fabrication CLAUDE.md prohibits, so this stays evergreen: founding year
+ *   + location, both sourced.
+ * - H1 — WAS WRONG, fixed here. The previous pass rejected the design's h1
+ *   ("Sekolah kejuruan rujukan nasional di Malang Selatan") as unsourced and
+ *   swapped in `site.tagline` instead. That was a mistake: `lib/data/home.ts`
+ *   already carries this exact designation —
+ *   `heroFacts.find(f => f.title === "SMK Rujukan Nasional")`, sourced
+ *   "Status resmi Kemendikbud" — and `lib/data/industry.ts` corroborates it
+ *   independently (a 2017 recruitment post notes the school held
+ *   "status SMK Rujukan Nasional" at the time). The h1 below is wired to
+ *   that fact: if it's ever removed from `heroFacts` (e.g. a future content
+ *   audit decides it's stale), the h1 automatically falls back to the
+ *   generic tagline instead of silently keeping an orphaned claim.
+ * - Subhead — partially wrong, fixed here. "14 konsentrasi keahlian
+ *   terakreditasi A" and "kelas industri bersama mitra nasional" check out
+ *   (`majors.length`, `school-record.ts` accreditation + industryClasses).
+ *   "pembinaan akhlak yang berjalan setiap hari" does not: no file sources a
+ *   daily frequency for religious coaching — `lib/data/schedule.ts` was
+ *   deliberately emptied for exactly this reason (no source for a daily
+ *   boarding schedule). Reworded to the general, sourced claim (vision/
+ *   mission/objectives all name akhlak formation) without the invented
+ *   "every day" cadence.
  */
 export function Hero() {
+  const nationalReferenceFact = heroFacts.find(
+    (f) => f.title === "SMK Rujukan Nasional"
+  );
+
   return (
     <section className="relative flex min-h-[min(86vh,780px)] items-end overflow-hidden pt-20 md:pt-21">
       <Image
@@ -52,12 +70,14 @@ export function Hero() {
             Gondanglegi · Kabupaten Malang · Sejak {founding.year}
           </div>
           <h1 className="font-display mt-6 text-[34px] leading-[1.08] font-medium tracking-[-0.01em] sm:text-[46px] md:text-[56px]">
-            Religius, Unggul, dan Terampil.
+            {nationalReferenceFact
+              ? "Sekolah kejuruan rujukan nasional di Malang Selatan"
+              : "Religius, Unggul, dan Terampil."}
           </h1>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/80 md:text-[19px]">
             {majors.length} konsentrasi keahlian terakreditasi A, kelas
-            industri bersama mitra nasional, dan pembiasaan ibadah setiap
-            hari.
+            industri bersama mitra nasional, dan pembinaan akhlak berbasis
+            nilai-nilai keislaman.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

@@ -18,16 +18,48 @@ const subjects = [
 
 export function ContactForm() {
   const [done, setDone] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
 
-  async function onSubmit() {
-    // Simulated submit — connect to your API route / email service here.
-    await new Promise((r) => setTimeout(r, 900));
-    setDone(true);
+  /**
+   * Sampai 31 Jul 2026 fungsi ini hanya `setTimeout` lalu menampilkan layar
+   * sukses — pesan pengguna tidak pernah tersimpan di mana pun. Sekarang
+   * benar-benar dikirim ke `/api/contact`, yang memvalidasi ulang dengan
+   * skema Zod yang sama lalu menyimpannya ke tabel `contacts`.
+   *
+   * Kegagalan kini ditampilkan, tidak lagi disembunyikan di balik layar
+   * sukses. Menyatakan "pesan terkirim" padahal tidak adalah kerugian nyata
+   * bagi pengunjung yang menunggu balasan yang tak akan pernah datang.
+   */
+  async function onSubmit(values: ContactValues) {
+    setServerError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        setServerError(
+          result?.message ?? "Pesan gagal dikirim. Silakan coba lagi."
+        );
+        return;
+      }
+
+      setDone(true);
+    } catch {
+      setServerError(
+        "Tidak dapat terhubung ke server. Periksa koneksi internet Anda."
+      );
+    }
   }
 
   if (done) {
@@ -96,6 +128,14 @@ export function ContactForm() {
         error={errors.message?.message}
         {...register("message")}
       />
+      {serverError && (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {serverError}
+        </p>
+      )}
       <Button type="submit" disabled={isSubmitting} size="lg" className="w-full sm:w-auto">
         {isSubmitting ? "Mengirim…" : "Kirim Pesan"}
         <Send className="size-4" aria-hidden="true" />

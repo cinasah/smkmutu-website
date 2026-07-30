@@ -20,16 +20,47 @@ const levelOptions = [
 
 export function AdmissionForm() {
   const [done, setDone] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<AdmissionValues>({ resolver: zodResolver(admissionSchema) });
 
-  async function onSubmit() {
-    // Simulated submit — connect to your SPMB backend here.
-    await new Promise((r) => setTimeout(r, 1100));
-    setDone(true);
+  /**
+   * Sebelumnya `setTimeout` lalu layar sukses palsu — pendaftaran calon
+   * siswa tidak tersimpan di mana pun. Sekarang dikirim ke `/api/admissions`
+   * dan masuk tabel `registrations`.
+   *
+   * Untuk formulir SPMB, sukses palsu jauh lebih berbahaya daripada di
+   * formulir kontak: keluarga bisa mengira anaknya sudah terdaftar padahal
+   * tidak ada catatan apa pun. Karena itu kegagalan ditampilkan apa adanya.
+   */
+  async function onSubmit(values: AdmissionValues) {
+    setServerError(null);
+
+    try {
+      const response = await fetch("/api/admissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        setServerError(
+          result?.message ?? "Pendaftaran gagal dikirim. Silakan coba lagi."
+        );
+        return;
+      }
+
+      setDone(true);
+    } catch {
+      setServerError(
+        "Tidak dapat terhubung ke server. Periksa koneksi internet Anda."
+      );
+    }
   }
 
   if (done) {
@@ -161,6 +192,14 @@ export function AdmissionForm() {
         )}
       </div>
 
+      {serverError && (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {serverError}
+        </p>
+      )}
       <Button type="submit" disabled={isSubmitting} size="lg" className="w-full">
         {isSubmitting ? "Memproses…" : "Kirim Pendaftaran Awal"}
         <ArrowRight className="size-4" aria-hidden="true" />

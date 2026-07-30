@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import {
@@ -6,27 +6,38 @@ import {
   InstagramIcon,
   YoutubeIcon,
 } from "@/components/layout/social-icons";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { site } from "@/lib/site";
+import { campuses } from "@/lib/data/school-record";
 
-const quickLinks = [
-  { label: "Tentang Kami", href: "/about" },
-  { label: "Fasilitas", href: "/facilities" },
+/**
+ * Redesign beranda (30 Jul 2026), dibangun ulang mengikuti footer
+ * Home.dc.html: 4 kolom (identitas, navigasi, layanan, kontak) di atas
+ * `band-navy`, bukan 4 kolom lama (identitas, jelajah, akademik, kontak+
+ * formulir newsletter).
+ *
+ * Dua penyesuaian dari desain sumbernya:
+ * - Kolom "Layanan" Home.dc.html menaut ke BKK/PKL/Alumni — bagian yang
+ *   `lib/data/navigation.ts` sendiri sudah catat SENGAJA belum dipasang
+ *   karena situs ini belum punya halamannya (link ke halaman kosong lebih
+ *   buruk daripada tidak ada link). Diganti tautan ke rute yang benar-benar
+ *   ada: Perpustakaan, Beasiswa, Prestasi, Kehidupan Siswa.
+ * - Formulir newsletter versi lama DIHAPUS (tidak ada di Home.dc.html, dan
+ *   AGENTS.md sendiri menandai semua form situs ini simulasi/`setTimeout`
+ *   — bukan fitur yang perlu dipertahankan demi kecocokan piksel).
+ */
+const navLinks = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang", href: "/about" },
+  { label: "Program", href: "/jurusan" },
   { label: "Prestasi", href: "/achievements" },
-  { label: "Berita", href: "/news" },
-  { label: "Agenda", href: "/events" },
-  { label: "Galeri", href: "/gallery" },
-  { label: "FAQ", href: "/faq" },
+  { label: "SPMB", href: "/admissions" },
 ];
 
-const academicLinks = [
-  { label: "PEM Gondanglegi", href: "/academics/pem" },
-  { label: "SMP Muhammadiyah 9", href: "/academics/smp" },
-  { label: "SMK Muhammadiyah 7", href: "/academics/smk" },
-  { label: "Program Unggulan", href: "/academics/programs" },
-  { label: "Program Internasional", href: "/academics/international" },
-  { label: "Kehidupan Siswa", href: "/student-life" },
+const serviceLinks = [
+  { label: "Perpustakaan", href: "/facilities#perpustakaan" },
   { label: "Beasiswa", href: "/scholarships" },
+  { label: "Kehidupan Siswa", href: "/student-life" },
+  { label: "Kontak", href: "/contact" },
 ];
 
 const socials = [
@@ -37,26 +48,13 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-primary-950 text-white">
-      <div
-        aria-hidden="true"
-        className="absolute -top-40 right-[-10%] size-[520px] rounded-full bg-primary-800/40 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-[-30%] left-[-8%] size-[420px] rounded-full bg-gold-500/10 blur-3xl"
-      />
-
-      <div className="container-site relative">
-        {/* Top */}
-        <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
+    <footer className="band-navy">
+      <div className="container-hp">
+        <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <Logo dark />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-primary-100/75">
-              Sekolah menengah kejuruan Islami di Gondanglegi, Kabupaten Malang,
-              yang memadukan pendidikan karakter, kompetensi keahlian bersertifikat,
-              dan jiwa wirausaha — menyiapkan lulusan yang religius, unggul, dan
-              siap kerja.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/70">
+              {campuses.map((c) => `${c.name}: ${c.address}`).join(" ")}
             </p>
             <ul className="mt-6 flex gap-3">
               {socials.map((s) => (
@@ -66,7 +64,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${site.shortName} di ${s.label}`}
-                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-gold-400 hover:text-primary-950"
+                    className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-champagne hover:text-navy-900"
                   >
                     <s.icon className="size-4" aria-hidden="true" />
                   </a>
@@ -75,14 +73,14 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Tautan cepat">
-            <p className="eyebrow mb-5 text-[11px] text-gold-400">Jelajahi</p>
+          <nav aria-label="Navigasi footer">
+            <p className="eyebrow-hp mb-5 text-[13px] text-white">Navigasi</p>
             <ul className="space-y-2.5">
-              {quickLinks.map((l) => (
+              {navLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-primary-100/75 transition-colors duration-200 hover:text-gold-300"
+                    className="text-sm text-white/70 transition-colors duration-200 hover:text-champagne"
                   >
                     {l.label}
                   </Link>
@@ -91,14 +89,14 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Tautan akademik">
-            <p className="eyebrow mb-5 text-[11px] text-gold-400">Akademik</p>
+          <nav aria-label="Tautan layanan">
+            <p className="eyebrow-hp mb-5 text-[13px] text-white">Layanan</p>
             <ul className="space-y-2.5">
-              {academicLinks.map((l) => (
+              {serviceLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-primary-100/75 transition-colors duration-200 hover:text-gold-300"
+                    className="text-sm text-white/70 transition-colors duration-200 hover:text-champagne"
                   >
                     {l.label}
                   </Link>
@@ -108,48 +106,46 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="eyebrow mb-5 text-[11px] text-gold-400">Hubungi Kami</p>
-            <ul className="space-y-4 text-sm text-primary-100/75">
+            <p className="eyebrow-hp mb-5 text-[13px] text-white">Kontak</p>
+            <ul className="space-y-4 text-sm text-white/70">
+              {campuses.map((campus) => (
+                <li key={campus.name} className="flex gap-3">
+                  <MapPin
+                    className="mt-0.5 size-4 shrink-0 text-champagne"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <span className="block font-semibold text-white">
+                      {campus.name}
+                    </span>
+                    {campus.address}
+                  </span>
+                </li>
+              ))}
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <span>
-                  {site.address.street}, {site.address.city},{" "}
-                  {site.address.province} {site.address.postal}
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-gold-300">
+                <Phone className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-champagne">
                   {site.phone}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <a href={`mailto:${site.email}`} className="hover:text-gold-300">
+                <Mail className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
+                <a href={`mailto:${site.email}`} className="hover:text-champagne">
                   {site.email}
                 </a>
               </li>
-              <li className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <span>{site.hours}</span>
-              </li>
             </ul>
-
-            <p className="mt-7 mb-3 text-sm font-bold text-white">
-              Berlangganan Kabar SMK Mutu
-            </p>
-            <NewsletterForm />
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-[13px] text-primary-100/60 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-[13px] text-white/55 md:flex-row">
           <p>
             © {new Date().getFullYear()} {site.name}. Hak cipta dilindungi.
           </p>
           <p>
-            {site.accreditation} · NPSN 20500000 ·{" "}
-            <Link href="/faq" className="hover:text-gold-300">
+            {site.accreditation} · NPSN {site.npsn} ·{" "}
+            <Link href="/faq" className="hover:text-champagne">
               Kebijakan Privasi
             </Link>
           </p>

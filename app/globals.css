@@ -11,6 +11,12 @@
   /* Typography */
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  /* Serif display — hanya untuk judul. Jangan dipakai di teks isi. */
+  --font-display: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+  /* Suara ketiga: label, dateline, caption, angka tabel, nomor urut.
+     Jangan dipakai untuk kalimat. docs/ART_DIRECTION.md §2.1. */
+  --font-mono: var(--font-mono-ibm), ui-monospace, "SFMono-Regular", Menlo,
+    monospace;
 
   /* Primary blue scale (base #234288) */
   --color-primary-50: #f2f6fc;
@@ -41,10 +47,20 @@
   --color-accent: #e6b31b;
 
   /* Neutrals */
+  /* Latar dasar halaman. Putih hangat, bukan putih murni — putih murni
+     DISIMPAN khusus untuk panel yang menumpang di atas foto. Ini sendirian
+     yang menghapus kesan "default Tailwind". docs/ART_DIRECTION.md §2.4. */
+  --color-paper: #faf9f6;
   --color-ink: #0f1b33;
   --color-slate-blue: #46557a;
   --color-mist: #f5f7fb;
   --color-line: #e4e9f2;
+
+  /* Semantic (P1: form/status colors — text-red-500 on white was 3.76:1, fails AA) */
+  --color-danger: #b3261e;
+  --color-danger-50: #fdf1f0;
+  --color-success: #0f7a4f;
+  --color-success-50: #eef8f3;
 
   /* Shadows */
   --shadow-soft: 0 2px 16px -6px rgb(15 27 51 / 0.1);
@@ -56,54 +72,44 @@
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 
-  /* Animations */
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
-  --animate-marquee: marquee 42s linear infinite;
-  --animate-scroll-dot: scroll-dot 2.2s ease-in-out infinite;
-  --animate-shimmer: shimmer 2.4s linear infinite;
-  --animate-spin-slow: spin 14s linear infinite;
+  /* Redesign sprint: one curve site-wide (docs/MOTION_SYSTEM.md §4).
+     Overriding Tailwind's built-in `ease-out`/`ease-in` means every existing
+     `ease-out` class already in the codebase (cards, mega menu, buttons)
+     picks up the correct curve without touching each call site. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* masuk / muncul */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0); /* keluar / hilang */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); /* perubahan state */
+
+  /* Animations — one infinite animation site-wide (achievements marquee
+     removed in the redesign sprint; skeleton pulse below is bounded to the
+     loading state, so it isn't counted). `float`, `float-slow`, `scroll-dot`,
+     `spin-slow` were unused decoration and removed with their keyframes. */
+  --animate-skeleton-pulse: skeleton-pulse 1.2s var(--ease-soft) infinite;
+  /* Sprint 1: one-shot entrance, CSS-only so hero/sections needing it stay
+     Server Components (no framer-motion). `both` fill-mode holds the
+     "from" state pre-animation and the "to" state after — no separate
+     opacity-0 class needed. Pair with [animation-delay:Nms] for stagger. */
+  --animate-fade-up: fade-up 0.42s var(--ease-out) both;
 }
 
-@keyframes float {
+@keyframes skeleton-pulse {
   0%,
   100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes scroll-dot {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  30% {
     opacity: 1;
   }
-  100% {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes fade-up {
+  from {
     opacity: 0;
     transform: translateY(16px);
   }
-}
-
-@keyframes shimmer {
-  from {
-    background-position: -200% 0;
-  }
   to {
-    background-position: 200% 0;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -116,8 +122,16 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
   text-rendering: optimizeLegibility;
+  /* Institusi memakai teks isi lebih besar dari 16px: Oxford 20, EPFL 18,
+     MIT 17. Ini basis kaskade — kelas `text-*` berbasis rem tidak terpengaruh,
+     hanya teks tanpa ukuran eksplisit yang ikut naik. */
+  font-size: 1.0625rem;
+
+  @media (width >= 768px) {
+    font-size: 1.125rem;
+  }
 }
 
 ::selection {
@@ -126,9 +140,22 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gold-500);
+  /* P1: gold-500 was 1.94:1 on white, fails WCAG 1.4.11 (needs 3:1). gold-700 = 4.88:1. */
+  outline: 3px solid var(--color-gold-700);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* P1: on dark surfaces, gold-700 disappears — use gold-300 instead. */
+.on-dark :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--color-gold-300);
+}
+
+/* P1: keep anchor targets clear of the fixed navbar + announcement bar (~118px). */
+:target,
+[id] {
+  scroll-margin-top: 8rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,56 +175,132 @@ body {
    TYPOGRAPHY SCALE
    ============================================================ */
 
+/* Skala mengikuti docs/ART_DIRECTION.md §2.1, yang diturunkan dari pengukuran
+   tujuh situs institusi. Perubahan terpenting: h1 TURUN dari 88px ke 56px.
+   ETH 40, Oxford 42, MIT 47, EPFL 48, Penn 48 — dua-satunya outlier di angka
+   70-an adalah Thursina (70) dan situs ini sebelumnya (72), dua-duanya
+   sekolah. Institusi tidak berteriak. Body NAIK 16→18px: Oxford 20, EPFL 18,
+   MIT 17. */
 @utility heading-display {
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-family: var(--font-display);
+  font-size: 2.125rem;
   line-height: 1.05;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: 3rem;
+  }
+  @media (width >= 1280px) {
+    font-size: 3.5rem;
+  }
 }
 
 @utility heading-1 {
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: 2.5rem;
+  }
 }
 
 @utility heading-2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.003em;
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: 2rem;
+  }
 }
 
+/* display-m. Ikut serif w400 — sebelumnya sans w600, yang membuat setiap
+   judul kartu terbaca setara judul section. */
 @utility heading-3 {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: 1.625rem;
+  }
 }
 
 @utility heading-4 {
-  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-size: 1.0625rem;
   line-height: 1.35;
-  font-weight: 700;
+  font-weight: 600;
+
+  @media (width >= 768px) {
+    font-size: 1.25rem;
+  }
 }
 
 @utility body-lg {
   font-size: 1.125rem;
-  line-height: 1.75;
+  line-height: 1.6;
+
+  @media (width >= 768px) {
+    font-size: 1.3125rem;
+    line-height: 1.55;
+  }
+}
+
+@utility body {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+
+  @media (width >= 768px) {
+    font-size: 1.125rem;
+  }
+}
+
+@utility body-sm {
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 @utility caption {
   font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
 
+/* LABEL. Pindah ke mono: ini suara ketiga, bukan sans yang dikecilkan.
+   Semua pemakaian `eyebrow` yang sudah ada di seluruh situs ikut naik
+   tanpa menyentuh satu call site pun. */
 @utility eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long compound Indonesian words (jurusan names, "Ketenagalistrikan") break
+   badly without this — docs/TYPOGRAPHY_GUIDE.md §6.2. `lang="id"` on <html>
+   is already correct, so Indonesian hyphenation rules apply. */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 /* ============================================================
@@ -232,39 +335,241 @@ body {
   }
 }
 
-/* Glassmorphism */
-@utility glass {
-  background: rgb(255 255 255 / 0.72);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / 0.55);
+/* ============================================================
+   REDESIGN — "BENGKEL & BERKAS"
+   Presisi bengkel kejuruan + kearsipan institusi.
+   `glass`, `glass-dark`, dan `bg-dot-grid` dihapus di sini: tiga-tiganya
+   sudah tidak dipakai satu pun komponen, dan ketiganya adalah signature
+   template AI yang justru sedang dibuang.
+   ============================================================ */
+
+/* --- Grid editorial: rail metadata + kolom konten ---------------- */
+
+/* Rail kiri untuk metadata (nomor, tahun, kode, sumber, jumlah), kolom
+   kanan untuk isi. Inilah yang memisahkan tata letak institusi dari
+   tumpukan kartu: metadata punya tempatnya sendiri, tidak diselipkan
+   ke dalam kartu. */
+@utility rail-grid {
+  display: grid;
+  gap: 1.75rem 0;
+
+  @media (width >= 1024px) {
+    grid-template-columns: 3fr 9fr;
+    gap: 0 3.5rem;
+  }
 }
 
-@utility glass-dark {
-  background: rgb(21 35 68 / 0.55);
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  border: 1px solid rgb(255 255 255 / 0.14);
+/* Isi rail: mono, kecil, tenang. Suara "berkas". */
+@utility rail-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--color-slate-blue);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Decorative dotted grid */
-@utility bg-dot-grid {
-  background-image: radial-gradient(
-    circle,
-    rgb(35 66 136 / 0.14) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
+/* Caption foto. Wajib di setiap foto konten: subjek + tempat + tahun.
+   Langkah paling murah yang membuat foto terbaca "terbit", bukan "stok".
+   docs/ART_DIRECTION.md §2.5. */
+@utility photo-caption {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-slate-blue);
 }
 
-/* Skeleton shimmer */
+/* --- Grid editorial 12 kolom, gutter 32px ----------------------- */
+
+/* Spesifikasi yang sama dengan ox.ac.uk. Yang membuatnya terasa editorial
+   bukan jumlah kolomnya, tapi span yang berbeda-beda dan OFFSET: konten
+   tidak boleh selalu mulai di kolom 1. docs/ART_DIRECTION.md §2.2. */
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* --- Tempo: empat kerapatan ------------------------------------ *
+ * ATURAN KERAS: dua kelas yang sama tidak boleh berdampingan, dan
+ * `pad-air` tidak boleh dua kali berturut-turut. Jurang kosong ±500px
+ * pada sprint sebelumnya persis karena dua `pad-air` beruntun.
+ * ---------------------------------------------------------------- */
+
+@utility pad-tight {
+  padding-block: 2.5rem;
+
+  @media (width >= 768px) {
+    padding-block: 4rem;
+  }
+}
+
+@utility pad-normal {
+  padding-block: 4rem;
+
+  @media (width >= 768px) {
+    padding-block: 7rem;
+  }
+}
+
+/* Dipakai sekali per halaman, untuk momen yang memang layak diberi napas. */
+@utility pad-air {
+  padding-block: 5.5rem;
+
+  @media (width >= 768px) {
+    padding-block: 8rem;
+  }
+  @media (width >= 1280px) {
+    padding-block: 11rem;
+  }
+}
+
+/* --- Rule emas: warna merek sebagai struktur, bukan hiasan ------ */
+
+@utility rule-gold {
+  border-top: 2px solid var(--color-gold-400);
+}
+
+/* Penanda tanpa garis penuh: satu segmen emas pendek. Dipakai ketika seksi
+   butuh penanda tapi halaman sudah terlalu banyak garis. */
+@utility tick-gold {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--color-gold-400);
+  }
+}
+
+@utility rule-hair {
+  border-top: 1px solid var(--color-line);
+}
+
+/* --- Statement band: full-bleed, langka, berarti ---------------- */
+
+/* Memutus kanvas putih 1-2 kali per halaman. Karena jarang, ia berfungsi
+   sebagai tanda baca — bukan selang-seling latar yang bikin semua seksi
+   terasa setara. */
+@utility band-dark {
+  background: var(--color-primary-950);
+  color: white;
+}
+
+@utility band-gold {
+  background: var(--color-gold-400);
+  color: var(--color-primary-950);
+}
+
+/* --- Measure: teks panjang tidak boleh selebar tabel ------------ */
+
+@utility measure {
+  max-width: 68ch;
+}
+
+@utility measure-tight {
+  max-width: 52ch;
+}
+
+/* --- Angka indeks besar untuk daftar bernomor ------------------- */
+
+@utility index-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-gold-700);
+}
+
+/* Angka tabel (tahun prestasi, biaya, luas). Tabular supaya kolomnya
+   benar-benar lurus — itu inti "rekaman institusi". */
+@utility num-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Loading skeleton — opacity pulse, not a moving shimmer sweep
+   (docs/MOTION_SYSTEM.md §6: "skeleton pulse, bukan shimmer bergerak"). */
 @utility skeleton {
-  background: linear-gradient(
-    100deg,
-    var(--color-mist) 40%,
-    #ffffff 50%,
-    var(--color-mist) 60%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2.4s linear infinite;
+  background: var(--color-mist);
+  animation: var(--animate-skeleton-pulse);
+}
+
+/* ============================================================
+   BERANDA — palet baru (Home.dc.html, sprint redesign beranda)
+   ------------------------------------------------------------
+   Beranda pindah dari sistem "editorial-institutional" (navy/gold sebagai
+   garis saja, lihat design.md) ke bahasa visual baru: navy pekat + gold pucat
+   sebagai isian, kartu membulat, tombol pil. Ini keputusan desain yang
+   disengaja dari klien (lihat catatan di design.md §0), BUKAN penyimpangan.
+   Token warna lama (primary-*, gold-*) TIDAK diubah nilainya — halaman lain
+   (Tentang/Program/Layanan/SPMB) masih memakainya dan belum digarap ulang.
+   Token di bawah ini khusus dipakai komponen beranda (sections/home/*,
+   navbar, footer). */
+@theme {
+  --color-navy-900: #101a45; /* navy pekat — header, hero, band gelap, footer */
+  --color-navy-800: #1b2a6b; /* navy tautan/hover */
+  --color-navy-700: #16214f; /* permukaan gelap sekunder (kartu di atas navy-900) */
+  --color-champagne: #ebd9a8; /* gold pucat — pil, aksen di atas navy */
+  --color-bronze: #8c6b2f; /* gold-coklat — eyebrow & tautan hover di atas terang */
+  --color-canvas: #fbfbfd; /* latar halaman beranda baru, sedikit lebih dingin dari paper */
+}
+
+/* Eyebrow beranda: Jakarta Sans tebal, BUKAN mono — beda sengaja dari
+   `eyebrow` (dipakai halaman lain, IBM Plex Mono). Home.dc.html tidak
+   memakai suara mono sama sekali. */
+@utility eyebrow-hp {
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Container 1240px milik Home.dc.html — lebih sempit dari `container-site`
+   (1440px) yang dipakai halaman lain. Khusus beranda supaya rasio & jarak
+   antar elemen persis seperti berkas desain. */
+@utility container-hp {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 640px) {
+    padding-inline: 1.75rem;
+  }
+}
+
+@utility band-navy {
+  background: var(--color-navy-900);
+  color: white;
+}
+
+/* Strip logo mitra yang bergulir otomatis. `prefers-reduced-motion` sudah
+   ditangani aturan global di atas (menolkan animation-duration). */
+@keyframes mutu-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-mutu-marquee {
+  animation: mutu-marquee 34s linear infinite;
 }

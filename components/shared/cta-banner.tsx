@@ -1,56 +1,62 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/shared/reveal";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { majors } from "@/lib/data/majors";
 
 interface CtaBannerProps {
   title?: string;
   description?: string;
 }
 
-/** Reusable admission call-to-action banner for inner pages. */
+/**
+ * Pita penutup halaman. Dibangun ulang dari seksi penutup `Program.dc.html`
+ * (baris ~239-250): panel `#F1F3F8` ber-radius 22px, judul Newsreader 32px di
+ * kiri, dua tombol pil di kanan — navy berisian sebagai aksi utama, putih
+ * bergaris sebagai aksi sekunder.
+ *
+ * Versi sebelumnya sengaja MENOLAK tombol pil dan memakai satu tautan
+ * bergaris bawah di tengah kekosongan; alasannya masuk akal untuk sistem
+ * editorial lama, tapi sistem itu sudah tidak dipakai beranda dan kini juga
+ * tidak dipakai halaman dalam. Menahannya berarti dasar 14 halaman tetap
+ * terlihat seperti situs yang berbeda dari beranda — persis keluhan klien
+ * yang sedang diperbaiki.
+ *
+ * Tombol kedua desain menunjuk "Info PKL" (Layanan.dc.html#pkl); di sini ia
+ * menunjuk /jurusan, satu-satunya tujuan sekunder yang pasti ada di setiap
+ * halaman pemakai komponen ini dan relevan untuk semua (jumlah jurusan
+ * diambil dinamis dari lib/data/majors.ts, bukan angka tetap).
+ */
 export function CtaBanner({
-  title = "Siap Bergabung dengan Keluarga SMK Mutu?",
-  description = "Kuota tiap gelombang terbatas. Daftarkan putra-putri Anda sekarang atau konsultasikan kebutuhan pendidikannya bersama tim kami.",
+  title = "Penerimaan peserta didik baru dibuka setiap tahun ajaran.",
+  description = "Informasi jalur, persyaratan, dan alur pendaftaran tersedia di halaman SPMB.",
 }: CtaBannerProps) {
   return (
-    <section className="container-site section-pad">
-      <Reveal variant="zoom">
-        <div className="relative isolate overflow-hidden rounded-4xl bg-primary-950 px-6 py-14 text-center shadow-lift sm:px-12 md:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-br from-primary-900 via-primary-950 to-primary-800"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -top-24 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-gold-400/15 blur-3xl"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-dot-grid opacity-20" />
-
-          <div className="relative mx-auto max-w-2xl">
-            <p className="eyebrow text-gold-400">PPDB 2026/2027</p>
-            <h2 className="heading-2 mt-4 text-white">{title}</h2>
-            <p className="body-lg mt-5 text-primary-100/85">{description}</p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Button href="/admissions" variant="gold" size="lg">
-                Daftar Sekarang
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Button>
-              <Button
-                href={`https://wa.me/${site.whatsapp.replace(/[^0-9]/g, "")}`}
-                variant="outline-light"
-                size="lg"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                Konsultasi WhatsApp
-              </Button>
-            </div>
-          </div>
+    <section className="container-hp py-16 md:py-24" aria-labelledby="spmb-title">
+      <div className="flex flex-wrap items-center justify-between gap-7 rounded-[22px] bg-mist p-8 md:p-11">
+        <div className="max-w-xl">
+          <h2
+            id="spmb-title"
+            className="font-display text-[24px] leading-[1.14] font-medium tracking-[-0.012em] text-navy-900 md:text-[32px]"
+          >
+            {title}
+          </h2>
+          <p className="mt-3 text-[16px] leading-[1.65] text-slate-blue md:text-[16.5px]">
+            {description}
+          </p>
         </div>
-      </Reveal>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/admissions"
+            className="rounded-full bg-navy-900 px-6.5 py-3.5 text-[15.5px] font-extrabold text-white transition-colors duration-150 hover:bg-navy-800"
+          >
+            Daftar SPMB
+          </Link>
+          <Link
+            href="/jurusan"
+            className="rounded-full border border-line bg-white px-6.5 py-3.5 text-[15.5px] font-bold text-navy-900 transition-colors duration-150 hover:border-navy-900"
+          >
+            Lihat {majors.length} jurusan
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

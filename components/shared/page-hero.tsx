@@ -1,45 +1,130 @@
+import Image from "next/image";
 import { Breadcrumbs, type Crumb } from "@/components/shared/breadcrumbs";
-import { Reveal } from "@/components/shared/reveal";
+import type { Photo } from "@/lib/media";
+import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   description?: string;
   crumbs: Crumb[];
+  /**
+   * Metadata ringkas — angka, tahun, sumber, jumlah. Dirender sebagai deretan
+   * pil di bawah deskripsi, bukan rail mono di sisi kiri (rail itu milik
+   * sistem editorial lama).
+   */
+  meta?: { label: string; value: string }[];
+  /**
+   * Pembuka halaman tetap punya tiga watak, TAPI ketiganya kini berbagi satu
+   * bahasa visual: band navy + judul Newsreader, persis seperti keempat berkas
+   * desain (Tentang/Program/Layanan/SPMB.dc.html) yang memakai pembuka
+   * identik. Yang dibedakan variant sekarang hanya bobotnya:
+   *
+   * `record`    — standar. Judul 50px, pil metadata bila ada.
+   * `editorial` — judul lebih besar (56px), tanpa pil; untuk halaman bercerita.
+   * `statement` — judul terbesar + eyebrow bertitik champagne, meniru pembuka
+   *               SPMB.dc.html. Dipakai hemat: SPMB dan kontak.
+   *
+   * Perbedaan lama (kanvas putih vs band navy) dihapus: klien menyetujui satu
+   * pembuka navy untuk seluruh situs, dan halaman putih-berpembuka-putih
+   * adalah justru yang membuat halaman dalam terasa beda dari beranda.
+   */
+  variant?: "record" | "editorial" | "statement";
+  /**
+   * Foto latar di balik scrim navy. Opsional dan aditif — halaman tanpa foto
+   * asli yang relevan memakai gradien navy polos, bukan foto pinjaman.
+   */
+  image?: Photo;
 }
 
-/** Shared hero banner for inner pages. */
-export function PageHero({ eyebrow, title, description, crumbs }: PageHeroProps) {
-  return (
-    <section className="relative isolate overflow-hidden bg-primary-950 pt-36 pb-20 md:pt-44 md:pb-28">
-      {/* Ambient background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-br from-primary-950 via-primary-900 to-primary-800"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -top-32 right-[-10%] size-[480px] rounded-full bg-primary-600/30 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-[-40%] left-[-5%] size-[420px] rounded-full bg-gold-500/15 blur-3xl"
-      />
-      <div aria-hidden="true" className="absolute inset-0 bg-dot-grid opacity-30" />
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  crumbs,
+  meta,
+  variant = "record",
+  image,
+}: PageHeroProps) {
+  const isStatement = variant === "statement";
+  const isEditorial = variant === "editorial";
+  const showMeta = Boolean(meta?.length) && !isEditorial;
 
-      <div className="container-site relative">
-        <Reveal variant="up" duration={0.6}>
-          <Breadcrumbs items={crumbs} />
-        </Reveal>
-        <Reveal variant="up" delay={0.1}>
-          <p className="eyebrow mt-8 text-gold-400">{eyebrow}</p>
-          <h1 className="heading-1 mt-4 max-w-3xl text-white">{title}</h1>
-          {description && (
-            <p className="body-lg mt-6 max-w-2xl text-primary-100/85">
-              {description}
-            </p>
+  return (
+    <section
+      data-surface="dark"
+      className="relative isolate overflow-hidden bg-navy-900 pt-30 pb-14 text-white md:pt-[164px] md:pb-18"
+    >
+      {image ? (
+        <>
+          {/* Dekoratif: judul di atasnya sudah menyampaikan isi halaman, jadi
+              alt kosong — bukan alt duplikat yang dibacakan dua kali. */}
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="-z-10 object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(16,26,69,.95)_0%,rgba(16,26,69,.64)_100%)]" />
+        </>
+      ) : (
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(155deg,#1B2A6B_0%,#101A45_100%)]" />
+      )}
+
+      <div className="container-hp relative">
+        <Breadcrumbs items={crumbs} />
+
+        <p
+          className={cn(
+            "eyebrow-hp mt-5 text-champagne",
+            isStatement && "flex items-center gap-2.5"
           )}
-        </Reveal>
+        >
+          {isStatement && (
+            <span
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-champagne"
+            />
+          )}
+          {eyebrow}
+        </p>
+
+        <h1
+          className={cn(
+            "font-display mt-4 max-w-[19ch] leading-[1.06] font-medium tracking-[-0.012em]",
+            isEditorial || isStatement
+              ? "text-[32px] sm:text-[44px] md:text-[54px]"
+              : "text-[30px] sm:text-[40px] md:text-[50px]"
+          )}
+        >
+          {title}
+        </h1>
+
+        {description && (
+          <p className="mt-4.5 max-w-[36em] text-[16.5px] leading-[1.65] text-white/80 md:text-[18px]">
+            {description}
+          </p>
+        )}
+
+        {showMeta && (
+          <dl className="mt-7 flex flex-wrap gap-2.5">
+            {meta?.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-full border border-white/16 bg-white/8 px-4 py-2"
+              >
+                <dt className="inline text-[12px] font-semibold text-white/60">
+                  {item.label}
+                </dt>{" "}
+                <dd className="inline text-[13.5px] font-bold text-champagne">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </section>
   );

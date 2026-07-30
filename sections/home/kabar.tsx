@@ -43,12 +43,10 @@ export function KabarSection() {
             {news.slice(0, 3).map((post) => (
               <article key={post.slug}>
                 <Link href={`/news/${post.slug}`} className="group block">
-                  {/* rounded-2xl + overflow-hidden: MediaFrame's own default
-                      is square corners (an old-system choice, correct for
-                      the pages that still use it) — the redesigned homepage
-                      is consistently rounded, so the wrapper clips it here
-                      rather than changing the shared component's default
-                      for every other page that renders it. */}
+                  {/* MediaFrame kini ber-radius 18px secara bawaan (seluruh
+                      situs sudah pindah ke sistem navy/gold), jadi pembungkus
+                      ini tinggal mengunci kliping untuk isi apa pun yang
+                      nanti menggantikannya. */}
                   <div className="overflow-hidden rounded-2xl">
                     <MediaFrame ratio="editorial" caption={post.image.alt} />
                   </div>

@@ -51,10 +51,10 @@ export function Tabs({ tabs, className }: TabsProps) {
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
             className={cn(
-              "cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300",
+              "cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition-[background-color,color,box-shadow] duration-200",
               active === i
-                ? "bg-primary-800 text-white shadow-card"
-                : "text-slate-blue hover:bg-white hover:text-primary-800"
+                ? "bg-navy-900 text-white"
+                : "text-slate-blue hover:bg-white hover:text-navy-900 hover:shadow-[0_1px_2px_rgba(16,26,69,0.1)]"
             )}
           >
             {tab.label}

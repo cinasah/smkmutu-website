@@ -1,4 +1,3 @@
-import { ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -8,7 +7,19 @@ export interface Crumb {
   href: string;
 }
 
-/** Accessible breadcrumb trail + BreadcrumbList structured data. */
+/**
+ * Jejak remah + structured data BreadcrumbList.
+ *
+ * Sistem baru (Tentang/Program/Layanan/SPMB.dc.html): satu baris 13px dengan
+ * pemisah garis miring — "Home / Tentang" — bukan chevron + ikon rumah.
+ * Ikon dibuang karena keempat berkas desain menuliskannya sebagai teks murni,
+ * dan di atas foto ber-scrim navy ikon 14px justru jadi bintik yang bersaing
+ * dengan judul.
+ *
+ * Selalu tampil di atas permukaan navy (`PageHero` satu-satunya pemakainya),
+ * jadi warnanya dikunci untuk latar gelap: putih 70% untuk tautan, champagne
+ * untuk halaman aktif (7,4:1 di atas navy-900 — lolos AA).
+ */
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const all: Crumb[] = [{ label: "Beranda", href: "/" }, ...items];
 
@@ -18,27 +29,25 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         data={breadcrumbJsonLd(all.map((c) => ({ name: c.label, path: c.href })))}
       />
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-1.5 text-sm">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold">
           {all.map((crumb, i) => {
             const isLast = i === all.length - 1;
             return (
-              <li key={crumb.href} className="flex items-center gap-1.5">
+              <li key={crumb.href} className="flex items-center gap-x-2">
                 {i > 0 && (
-                  <ChevronRight
-                    className="size-3.5 text-white/40"
-                    aria-hidden="true"
-                  />
+                  <span aria-hidden="true" className="text-white/35">
+                    /
+                  </span>
                 )}
                 {isLast ? (
-                  <span aria-current="page" className="font-semibold text-gold-300">
+                  <span aria-current="page" className="text-champagne">
                     {crumb.label}
                   </span>
                 ) : (
                   <Link
                     href={crumb.href}
-                    className="inline-flex items-center gap-1 text-white/75 transition-colors hover:text-white"
+                    className="text-white/70 transition-colors duration-150 hover:text-white"
                   >
-                    {i === 0 && <Home className="size-3.5" aria-hidden="true" />}
                     {crumb.label}
                   </Link>
                 )}

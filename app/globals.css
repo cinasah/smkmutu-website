@@ -122,7 +122,14 @@ html {
 }
 
 body {
-  @apply bg-paper font-sans text-ink antialiased;
+  /* `canvas` (#FBFBFD), bukan `paper` (#FAF9F6). Seluruh berkas desain baru
+     (Home/Tentang/Program/Layanan/SPMB.dc.html) menyetel `body { background:
+     #FBFBFD }`, dan token `canvas` memang dibuat untuk itu tapi belum pernah
+     dipasang. Bedanya kecil (dua poin luminansi) tapi arahnya penting: paper
+     hangat kekuningan, dan di sebelah seksi `bg-white` — pola selang-seling
+     yang dipakai setiap halaman baru — putih hangat terbaca seperti salah
+     warna, bukan seperti pilihan. */
+  @apply bg-canvas font-sans text-ink antialiased;
   text-rendering: optimizeLegibility;
   /* Institusi memakai teks isi lebih besar dari 16px: Oxford 20, EPFL 18,
      MIT 17. Ini basis kaskade — kelas `text-*` berbasis rem tidak terpengaruh,

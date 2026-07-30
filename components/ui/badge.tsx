@@ -7,15 +7,21 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary-100 text-primary-900",
-        gold: "bg-gold-100 text-gold-800",
+        /* Chip standar sistem baru: `background:#F1F3F8; color:#1B2A6B`
+           (kode jurusan di Program.dc.html, nilai akreditasi di Tentang). */
+        primary: "bg-mist text-navy-800",
+        gold: "bg-champagne text-navy-900",
         outline: "border border-line bg-white text-slate-blue",
-        glass: "glass text-primary-900",
-        dark: "bg-primary-950/60 text-white backdrop-blur",
+        /* Solid chip for labels placed over imagery — no backdrop-filter,
+           so it doesn't repaint every scroll frame (docs/DESIGN_BIBLE.md §4.1). */
+        overlay: "bg-white text-navy-900 shadow-soft",
+        success: "bg-success-50 text-success",
+        warning: "bg-champagne text-navy-900",
+        danger: "bg-danger-50 text-danger",
       },
       size: {
-        sm: "px-2.5 py-0.5 text-xs",
-        md: "px-3.5 py-1 text-sm",
+        sm: "px-3 py-1 text-[11.5px]",
+        md: "px-3.5 py-1.5 text-[13px]",
       },
     },
     defaultVariants: { variant: "primary", size: "sm" },

@@ -30,10 +30,10 @@ export function Accordion({ items, className, defaultOpen = 0 }: AccordionProps)
           <div
             key={item.title}
             className={cn(
-              "overflow-hidden rounded-2xl border transition-colors duration-300",
+              "overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300",
               isOpen
-                ? "border-primary-200 bg-primary-50/60 shadow-soft"
-                : "border-line bg-white hover:border-primary-200"
+                ? "border-navy-900/18 shadow-[0_18px_34px_-22px_rgba(16,26,69,0.35)]"
+                : "border-line hover:border-navy-900/18"
             )}
           >
             <h3>
@@ -45,13 +45,13 @@ export function Accordion({ items, className, defaultOpen = 0 }: AccordionProps)
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
               >
-                <span className="text-sm font-semibold text-ink sm:text-base">
+                <span className="text-[15px] font-bold text-navy-900 sm:text-base">
                   {item.title}
                 </span>
                 <span
                   className={cn(
-                    "grid size-8 shrink-0 place-items-center rounded-full bg-white text-primary-800 shadow-soft transition-transform duration-300",
-                    isOpen && "rotate-180 bg-primary-800 text-white"
+                    "grid size-8 shrink-0 place-items-center rounded-full bg-mist text-navy-800 transition-[transform,background-color,color] duration-300",
+                    isOpen && "rotate-180 bg-navy-900 text-white"
                   )}
                 >
                   <ChevronDown className="size-4" aria-hidden="true" />
@@ -68,7 +68,7 @@ export function Accordion({ items, className, defaultOpen = 0 }: AccordionProps)
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-blue sm:px-6 sm:text-[15px]">
+                <p className="px-5 pb-5 text-sm leading-[1.65] text-slate-blue sm:px-6 sm:text-[15px]">
                   {item.content}
                 </p>
               </div>

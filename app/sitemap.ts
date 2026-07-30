@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { news } from "@/lib/data/news";
 import { levels } from "@/lib/data/levels";
+import { majors } from "@/lib/data/majors";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,10 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/about/leadership",
     "/facilities",
+    "/jurusan",
     "/academics",
     "/academics/programs",
-    "/academics/international",
     "/student-life",
+    "/layanan",
     "/admissions",
     "/scholarships",
     "/achievements",
@@ -42,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...levelRoutes, ...newsRoutes];
+  const majorRoutes = majors.map((major) => ({
+    url: `${site.url}/jurusan/${major.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...levelRoutes, ...newsRoutes, ...majorRoutes];
 }

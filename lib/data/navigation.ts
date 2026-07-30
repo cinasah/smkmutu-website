@@ -1,7 +1,7 @@
 import type { NavItem, NavLink } from "@/types";
 import { majors } from "@/lib/data/majors";
 import { achievements } from "@/lib/data/achievements";
-import { extracurricularTotal } from "@/lib/data/school-record";
+import { extracurricularTotal, libraryServices } from "@/lib/data/school-record";
 import { photos } from "@/lib/media";
 
 /**
@@ -11,12 +11,17 @@ import { photos } from "@/lib/media";
  * navigasi target. Jangan tambah/kurangi item tanpa mengubah IA_FINAL.md
  * lebih dulu.
  *
- * Enam item navigasi target sengaja BELUM dipasang karena situs lama tidak
+ * Item navigasi target yang sengaja BELUM dipasang karena situs lama tidak
  * menyediakan konten apa pun untuknya — memasang link ke halaman kosong
  * lebih buruk daripada tidak memasangnya sama sekali:
  *   Tentang  → Sambutan Kepala Sekolah, Struktur Organisasi, Guru & Tendik
- *   Layanan  → Bursa Kerja Khusus (BKK), PKL, Alumni
  * Rute + link menyusul begitu sekolah mengirim materinya. Backlog: IA_FINAL.md §8.
+ *
+ * DIPASANG 30 Jul 2026 (sprint desain halaman dalam): BKK, PKL, dan Alumni
+ * kini punya rute — /layanan, dibangun dari `_design_import/Layanan.dc.html`.
+ * Yang berubah bukan sumbernya, melainkan bahwa `lib/data/industry.ts`
+ * memuat rekrutmen, penempatan PKL, dan jejak lulusan yang tiap barisnya
+ * dikutip dari pos berita bertanggal di domain sekolah sendiri.
  *
  * Redesign beranda (Home Masthead.dc.html): "Beranda" dan "Kontak" dilepas
  * dari baris nav utama — logo sudah jadi tautan beranda, dan kontak pindah
@@ -169,9 +174,33 @@ export const navigation: NavItem[] = [
         title: "Layanan Siswa",
         links: [
           {
+            label: "Layanan Sekolah",
+            href: "/layanan",
+            description: "BKK, PKL, perpustakaan, dan alumni",
+            icon: "handshake",
+          },
+          {
+            label: "Bursa Kerja Khusus",
+            href: "/layanan#bkk",
+            description: "Rekrutmen mitra industri di sekolah",
+            icon: "hand-coins",
+          },
+          {
+            label: "Praktik Kerja Lapangan",
+            href: "/layanan#pkl",
+            description: "Penempatan PKL bersama mitra industri",
+            icon: "clipboard",
+          },
+          {
+            label: "Alumni",
+            href: "/layanan#alumni",
+            description: "Ke mana lulusan SMK Mutu pergi",
+            icon: "users",
+          },
+          {
             label: "Perpustakaan",
-            href: "/facilities#perpustakaan",
-            description: "Delapan layanan perpustakaan sekolah",
+            href: "/layanan#perpustakaan",
+            description: `${libraryServices.length} layanan perpustakaan sekolah`,
             icon: "library",
           },
           {
@@ -264,6 +293,11 @@ export const searchIndex: NavLink[] = [
   { label: "Boarding School", href: "/academics/boarding", description: "Asrama putra dan putri, berjalan sejak 2018" },
   { label: "Prestasi", href: "/achievements", description: "Capaian siswa regional, nasional, internasional" },
   { label: "SPMB", href: "/admissions", description: "Pendaftaran siswa baru: gelombang, syarat, biaya, lokasi" },
+  { label: "Layanan Sekolah", href: "/layanan", description: "BKK, PKL, perpustakaan, dan jejaring alumni" },
+  { label: "Bursa Kerja Khusus", href: "/layanan#bkk", description: "Rekrutmen mitra industri di sekolah" },
+  { label: "Praktik Kerja Lapangan", href: "/layanan#pkl", description: "Penempatan PKL bersama mitra industri" },
+  { label: "Alumni", href: "/layanan#alumni", description: "Ke mana lulusan SMK Mutu pergi" },
+  { label: "Perpustakaan", href: "/layanan#perpustakaan", description: `${libraryServices.length} layanan perpustakaan sekolah` },
   { label: "Beasiswa", href: "/scholarships", description: "Jalur beasiswa dan keringanan biaya" },
   { label: "Berita", href: "/news", description: "Kabar dan pengumuman sekolah" },
   { label: "Agenda", href: "/events", description: "Kalender kegiatan sekolah" },

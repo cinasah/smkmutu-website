@@ -116,7 +116,7 @@ export function OutcomesSection() {
                   key={o.headline}
                   className="grid grid-cols-[5rem_1fr] items-baseline gap-4 border-t border-line py-5 last:border-b md:grid-cols-[7rem_1fr]"
                 >
-                  <span className="num-tabular text-xs text-gold-700">
+                  <span className="num-tabular text-xs text-bronze">
                     {o.year}
                   </span>
                   <span className="body-sm text-ink">{o.headline}</span>

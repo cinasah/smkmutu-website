@@ -1,33 +1,44 @@
-import { Counter } from "@/components/shared/counter";
-import { Stagger, StaggerItem } from "@/components/shared/reveal";
-import { getIcon } from "@/lib/icon-map";
-import { stats } from "@/lib/data/home";
+import {
+  extracurricularTotal,
+  founding,
+  totalAreaSqm,
+} from "@/lib/data/school-record";
+import { site } from "@/lib/site";
 
-export function StatsSection() {
+/**
+ * SECTION 3 — STATS BAR. New in this redesign (Home.dc.html).
+ *
+ * Design shows "30+ Ekstrakurikuler Talent Day" — "Talent Day" (a named
+ * Saturday-enrichment ritual) doesn't appear anywhere in
+ * `lib/data/school-record.ts`, and the real extracurricular count is 27,
+ * not the rounded-up "30+". Swapped for the exact, sourced number.
+ */
+const accreditationLetter = site.accreditation.match(/Terakreditasi (\w)/)?.[1] ?? "A";
+
+const stats = [
+  { value: String(founding.year), label: "Berdiri di Gondanglegi" },
+  { value: accreditationLetter, label: "Akreditasi seluruh jurusan" },
+  { value: String(extracurricularTotal), label: "Ekstrakurikuler siswa" },
+  {
+    value: `${totalAreaSqm.toLocaleString("id-ID")} m²`,
+    label: "Dua kampus terpadu",
+  },
+] as const;
+
+export function Stats() {
   return (
-    <section aria-label="Statistik sekolah" className="relative -mt-1 bg-primary-950 pb-20">
-      <div className="container-site">
-        <Stagger className="glass-dark grid grid-cols-2 gap-px overflow-hidden rounded-4xl lg:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = getIcon(stat.icon);
-            return (
-              <StaggerItem
-                key={stat.label}
-                className="flex flex-col items-center gap-3 p-8 text-center sm:p-10"
-              >
-                <span className="grid size-12 place-items-center rounded-2xl bg-gold-400/15 text-gold-400">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <p className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  <Counter value={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="text-[13px] font-medium text-primary-100/70">
-                  {stat.label}
-                </p>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
+    <section className="container-hp pt-16 md:pt-24">
+      <div className="grid grid-cols-2 gap-6 rounded-[20px] border border-line bg-white p-7 md:grid-cols-4 md:gap-8 md:p-9">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <div className="font-display text-[clamp(30px,3.3vw,48px)] leading-none font-normal whitespace-nowrap text-navy-800">
+              {s.value}
+            </div>
+            <div className="mt-1.5 text-sm font-semibold text-slate-blue">
+              {s.label}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

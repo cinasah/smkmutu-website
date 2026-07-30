@@ -1,79 +1,102 @@
-import { ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { Reveal } from "@/components/shared/reveal";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { getIcon } from "@/lib/icon-map";
-import { achievements } from "@/lib/data/misc";
+import Image from "next/image";
+import Link from "next/link";
+import { achievements } from "@/lib/data/achievements";
+import { photos } from "@/lib/media";
 
-const scopeVariant = {
-  Internasional: "gold",
-  Nasional: "primary",
-  Provinsi: "outline",
-} as const;
-
+/**
+ * SECTION 7 — PRESTASI. Rebuilt against Home.dc.html's dark band (ruled
+ * card list + 2×2 photo grid), swapped from the previous full data table.
+ *
+ * Design's own four achievement rows ("Juara Umum Pameran Teknologi SMK
+ * se-Indonesia — Kemendikbud RI & Kemenpora RI", "Teladan Nasional Energi
+ * Prakarsa — Presiden RI", "SMK Rujukan Nasional", "SMK Model Tingkat
+ * Nasional") do NOT appear in `lib/data/achievements.ts`. That file's own
+ * header note explains why: eight fabricated achievements were removed and
+ * replaced with only what's publicly reported and sourced. Only the IISRO
+ * 2013 gold medal overlaps between the two lists — kept, because it's the
+ * one entry that's actually real. Everything below comes from the
+ * verified file, not the design script.
+ */
 export function AchievementsSection() {
-  const doubled = [...achievements, ...achievements];
+  const featured = achievements.slice(0, 5);
 
   return (
-    <section className="section-pad overflow-hidden bg-white">
-      <div className="container-site">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            align="left"
-            eyebrow="Prestasi"
-            title="Torehan yang Kami Rayakan Bersama"
-            description="Dari olimpiade sains hingga panggung seni dunia — prestasi adalah buah dari budaya tekun yang dibangun setiap hari."
-          />
-          <Reveal delay={0.15}>
-            <Button href="/achievements" variant="outline">
-              Semua Prestasi
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-          </Reveal>
-        </div>
-      </div>
+    <section className="band-navy">
+      <div className="container-hp grid gap-12 py-16 md:grid-cols-[5fr_7fr] md:items-center md:py-24">
+        <div>
+          <p className="eyebrow-hp text-champagne">Prestasi</p>
+          <h2 className="font-display mt-3.5 text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-white md:text-[36px]">
+            Diakui nasional, menembus internasional
+          </h2>
 
-      {/* Marquee of achievement cards */}
-      <Reveal className="mt-14">
-        <div
-          className="group/marquee relative"
-          aria-label="Daftar prestasi berjalan"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-white to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-white to-transparent"
-          />
-          <div className="flex w-max animate-marquee gap-6 group-hover/marquee:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:flex-wrap">
-            {doubled.map((a, i) => {
-              const Icon = getIcon(a.icon);
-              return (
-                <article
-                  key={`${a.title}-${i}`}
-                  aria-hidden={i >= achievements.length}
-                  className="w-80 shrink-0 rounded-3xl border border-line bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-gold-100 text-gold-700">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <Badge variant={scopeVariant[a.scope]}>{a.scope}</Badge>
-                  </div>
-                  <h3 className="mt-4 line-clamp-2 font-bold text-ink">{a.title}</h3>
-                  <p className="mt-2 text-sm text-slate-blue">
+          <div className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-white/14">
+            {featured.map((a) => (
+              <div
+                key={a.title}
+                className="grid grid-cols-[3.2rem_1fr] items-center gap-4.5 bg-navy-700 px-5.5 py-5"
+              >
+                <span className="font-display text-[22px] font-bold text-champagne">
+                  {a.year}
+                </span>
+                <span>
+                  <span className="block text-[15.5px] leading-snug font-bold text-white">
+                    {a.title}
+                  </span>
+                  <span className="mt-1 block text-[13px] text-white/60">
                     {a.student} · {a.level}
-                  </p>
-                  <p className="mt-1 text-xs font-bold text-gold-600">{a.year}</p>
-                </article>
-              );
-            })}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <Link
+            href="/achievements"
+            className="mt-6 inline-block font-bold text-champagne transition-colors hover:text-white"
+          >
+            Semua prestasi siswa →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3.5">
+          <div className="relative h-64 w-full overflow-hidden rounded-2xl">
+            <Image
+              src={photos.robotThailand.src}
+              alt={photos.robotThailand.alt}
+              fill
+              sizes="(min-width: 768px) 28vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative mt-9 h-64 w-full overflow-hidden rounded-2xl">
+            <Image
+              src={photos.achievements.src}
+              alt={photos.achievements.alt}
+              fill
+              sizes="(min-width: 768px) 28vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative h-44 w-full overflow-hidden rounded-2xl">
+            <Image
+              src={photos.lksBodyRepair.src}
+              alt={photos.lksBodyRepair.alt}
+              fill
+              sizes="(min-width: 768px) 28vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative mt-9 h-44 w-full overflow-hidden rounded-2xl">
+            <Image
+              src={photos.literacyOjk.src}
+              alt={photos.literacyOjk.alt}
+              fill
+              sizes="(min-width: 768px) 28vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

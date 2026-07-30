@@ -392,7 +392,7 @@ function LanguageToggle() {
       onClick={() => setLang((v) => (v === "ID" ? "EN" : "ID"))}
       title={label}
       aria-label={label}
-      className="hidden size-[34px] shrink-0 cursor-pointer place-items-center rounded-full ring-1 ring-white/24 transition-[background-color,box-shadow] duration-150 ring-inset hover:bg-white/12 hover:ring-champagne/60 active:bg-white/20 sm:grid"
+      className="hidden size-[34px] shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-150 hover:bg-white/12 active:bg-white/20 sm:grid"
     >
       <FlagIcon lang={lang} />
     </button>
@@ -445,7 +445,6 @@ function FlagIcon({ lang }: { lang: "ID" | "EN" }) {
           </>
         )}
       </g>
-      <circle cx="10" cy="10" r="9.5" fill="none" stroke="rgba(0,0,0,.12)" />
     </svg>
   );
 }

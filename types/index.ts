@@ -1,4 +1,5 @@
 import type { IconName } from "@/lib/icon-map";
+import type { Photo } from "@/lib/media";
 
 /** Detailed spec for a placeholder image, ready for AI image generation. */
 export interface ImageSpec {
@@ -29,28 +30,19 @@ export interface NavItem {
     links: NavLink[];
   }[];
   featured?: {
+    /** Short category tag shown above the title on the mega-menu promo card. */
+    kicker: string;
     title: string;
     description: string;
     href: string;
     cta: string;
+    /** Real campus/practice photo — see lib/media.ts. No fabricated stock photos. */
+    image?: Photo;
   };
 }
 
-export interface Stat {
-  value: number;
-  suffix: string;
-  label: string;
-  icon: IconName;
-}
-
-export interface Pillar {
-  title: string;
-  description: string;
-  icon: IconName;
-}
-
 export interface LevelInfo {
-  slug: "pem" | "smp" | "smk";
+  slug: "boarding" | "reguler";
   short: string;
   name: string;
   ages: string;
@@ -162,6 +154,38 @@ export interface AdmissionStep {
   title: string;
   description: string;
   icon: IconName;
+}
+
+/**
+ * Verification status for a piece of content, per docs/CONTENT_STRATEGY.md §2.
+ * `pending` content must render an honest fallback, never the claim itself.
+ */
+export type Verification =
+  | { status: "verified"; source: string; checkedAt: string }
+  | { status: "pending"; owner: string; note: string };
+
+export interface Sourced<T> {
+  value: T;
+  verification: Verification;
+}
+
+export interface MajorDetail {
+  summary: string;
+  competencies: string[];
+  tools: string[];
+  certifications: string[];
+  careerPaths: string[];
+  industryPartners: string[];
+}
+
+/** Kompetensi keahlian (jurusan). Name + code list source: docs/IA_FINAL.md §1.3. */
+export interface Major {
+  slug: string;
+  /** Short code the school uses on class labels, e.g. "TKR", "MKT". */
+  code: string;
+  name: string;
+  icon: IconName;
+  detail: Sourced<MajorDetail>;
 }
 
 export interface Scholarship {

@@ -1,61 +1,61 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, Search, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/layout/logo";
-import { Modal } from "@/components/ui/modal";
 import { useLockBody } from "@/hooks/use-lock-body";
 import { useScrolled } from "@/hooks/use-scrolled";
-import { getIcon } from "@/lib/icon-map";
 import { navigation, searchIndex } from "@/lib/data/navigation";
+import type { NavLink } from "@/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Redesign beranda (30 Jul 2026) — rebuilt against
- * `_design_import/Home Masthead.dc.html`, dengan `Home.dc.html` sebagai
- * pemenang setiap konflik (lihat catatan per keputusan di bawah).
+ * Perbaikan header (30 Jul 2026) — pass sebelumnya salah mencampur dua
+ * berkas desain yang saling bersaing: `Home.dc.html` (label sentence-case,
+ * tanpa ikon search, tanpa toggle bahasa, hanya "Program" bermega-menu) dan
+ * `Home Masthead.dc.html` (label UPPERCASE tracked, panel search penuh,
+ * toggle bahasa ID/EN, KEEMPAT item bermega-menu). Pass sebelumnya memakai
+ * sentence-case dari Home.dc.html, membuang toggle bahasa, DAN salah
+ * mengklaim "tidak ada berkas desain yang punya search" — padahal
+ * Home Masthead.dc.html menspesifikasikan panel search secara rinci
+ * (baris ~62-92 berkas itu). Klien sudah mengonfirmasi eksplisit:
+ * `Home Masthead.dc.html` adalah acuan TUNGGAL untuk header. Berkas ini
+ * ditulis ulang mengikuti spek itu persis:
  *
- * Perubahan dari versi sebelumnya:
- *
- * - **Header konsisten navy**, bukan solid-putih. Ini "Empat Perubahan"
- *   klien #1 ("header konsolidasi jadi satu baris") ditambah efek transparan
- *   di atas hero beranda yang sekarang gelap lagi. Komentar lama di sini
- *   ("Navbar kini SELALU solid... teks putih di atas putih") persis
- *   menjelaskan KENAPA transparansi dibuang dulu: hero beranda sempat jadi
- *   kanvas putih. Sekarang hero beranda kembali jadi foto+gradien navy
- *   (lihat sections/home/hero.tsx), jadi header navy tembus pandang di atas
- *   hero, lalu memadat saat scroll, kembali aman secara kontras — dan
- *   berlaku di SEMUA halaman (bukan cuma beranda) supaya satu komponen
- *   header tidak berkelakuan dua macam tergantung rute.
- * - **AnnouncementBar dilepas** dari susunan header (bukan dihapus
- *   berkasnya) — itu tepat "satu baris" yang diminta klien. Baris
- *   pengumuman lama membuat header dua tingkat.
- * - **Ukuran nav dinaikkan** & label balik ke sentence-case ("Tentang",
- *   bukan "TENTANG" mono-tracked) — Home.dc.html menang atas
- *   Home Masthead.dc.html yang masih pakai gaya uppercase 11.5px lama.
- * - **Tombol "Daftar SPMB" jadi pil emas pucat berisian**, menggantikan
- *   tautan bergaris bawah "Pendaftaran" — Home.dc.html eksplisit memakai
- *   tombol berisian di header (departure disengaja dari design.md lama,
- *   lihat catatan di kepala design.md).
- * - **Hover mega menu**: box transparan-putih + shadow, item yang menu-nya
- *   sedang terbuka tetap menyala (bg putih/15 + teks champagne) — sama
- *   persis untuk keempat item (Tentang/Program/Layanan/Prestasi), sesuai
- *   instruksi "konsisten dengan Program". Home.dc.html sendiri hanya
- *   memberi "Program" dropdown; tiga lainnya cuma link biasa. Situs ini
- *   butuh keempatnya jadi dropdown (Tentang/Layanan tidak punya satu
- *   halaman tunggal untuk dituju — arsitektur informasinya lebih granular
- *   dari draft desain), jadi treatment hover Home Masthead.dc.html yang
- *   dipakai untuk STRUKTURnya, sementara gaya visualnya ikut Home.dc.html.
- * - **Search dipertahankan** (ikon + modal) meski tidak ada di kedua
- *   berkas desain — fitur ini sudah fungsional dan berguna; menghapusnya
- *   demi kecocokan piksel adalah kemunduran UX yang tidak diminta.
- * - **Language toggle TIDAK ditambahkan** — Home Masthead.dc.html
- *   punya tombol ID/EN, tapi situs ini tidak punya konten Inggris sama
- *   sekali (kontrol yang tidak bisa apa-apa). Konsisten dengan keputusan
- *   yang sudah didokumentasikan di versi sebelumnya berkas ini.
+ * - Logo 40px + "SMK MUTU" 21px + subjudul 8.5px (`Logo size="compact"`).
+ * - Label nav UPPERCASE 11.5px/700/tracking .1em, padding 9px/13px, radius
+ *   11px. Tiga status warna berbeda dari skrip Masthead: hover
+ *   `rgba(255,255,255,.13)`, klik/`:active` `rgba(255,255,255,.2)`, dan
+ *   menu-sedang-terbuka `rgba(255,255,255,.15)` — tiga angka berbeda,
+ *   bukan satu, persis seperti fungsi `bg()`/`style-hover`/`style-active`
+ *   di skrip Masthead.
+ * - KEEMPAT item (Tentang/Program/Layanan/Prestasi) dapat mega-menu.
+ *   Kolom & kartu promo datanya tetap dari `lib/data/navigation.ts`
+ *   (rute asli situs ini, lebih granular dari draf desain) — hanya
+ *   gaya visualnya yang disamakan ke spek Masthead (judul kolom 11px
+ *   uppercase bronze, label tautan 14.5px semibold, kartu promo 300px
+ *   navy dengan foto asli di atas + kicker/judul di bawah).
+ * - Search DIPERTAHANKAN (fitur nyata, bukan dihapus seperti klaim keliru
+ *   pass sebelumnya) tapi bentuknya diganti dari `Modal` generik menjadi
+ *   panel dropdown persis spek Masthead: tombol bundar, panel
+ *   `top:calc(100% + 12px)` melayang di tengah, input autofocus + hint
+ *   "esc", hasil ter-ranking saat mengetik, chip contoh pencarian saat
+ *   kosong. Sumber datanya `searchIndex` (sama, tidak diganti).
+ * - Toggle bahasa ID/EN ditambahkan — TAPI ini murni presentasional,
+ *   bukan i18n fungsional (lihat komentar `lang` di bawah): situs ini
+ *   tidak punya rute/konten Inggris sama sekali, dan skrip Masthead
+ *   sendiri juga cuma membalik label state lokal
+ *   (`setState(st => ({lang: st.lang === "ID" ? "EN" : "ID"}))`), bukan
+ *   menerjemahkan apa pun. Paritas visual dengan desain, bukan klaim fitur.
+ * - Tinggi header 78px, latar transparan-di-atas-hero memadat navy saat
+ *   scroll/menu/search terbuka — bagian ini sudah benar di pass
+ *   sebelumnya dan dipertahankan apa adanya, berlaku di semua halaman
+ *   (bukan cuma beranda, karena halaman lain tidak punya hero gelap untuk
+ *   ditembus transparansinya).
  */
 export function Navbar() {
   const scrolled = useScrolled(24);
@@ -80,14 +80,20 @@ export function Navbar() {
     setSearchOpen(false);
   }
 
-  // Close mega menu with Escape, outside click, or focus leaving the header
+  // Close mega menu / search with Escape, outside click, or focus leaving
+  // the header (menu only — matches Masthead's own `closeMenu`, which
+  // mouseleave/focus triggers never touch `searchOpen`).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenMenu(null);
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setSearchOpen(false);
+      }
     };
     const onClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setSearchOpen(false);
       }
     };
     const onFocusOut = (e: FocusEvent) => {
@@ -108,12 +114,16 @@ export function Navbar() {
 
   const elevated = scrolled || openMenu !== null || mobileOpen || searchOpen;
   // Beranda: transparan di puncak (di atas foto hero), navy pekat begitu
-  // scroll/menu terbuka. Halaman lain: navy pekat sepanjang waktu — tidak
-  // ada hero gelap untuk ditembus, jadi transparansi tidak berguna di sana.
+  // scroll/menu/search terbuka. Halaman lain: navy pekat sepanjang waktu —
+  // tidak ada hero gelap untuk ditembus, jadi transparansi tidak berguna.
   const showSolidBg = !isHome || elevated;
 
   return (
-    <header ref={navRef} className="fixed inset-x-0 top-0 z-50">
+    <header
+      ref={navRef}
+      onMouseLeave={() => setOpenMenu(null)}
+      className="fixed inset-x-0 top-0 z-50"
+    >
       <div
         className={cn(
           "transition-[background-color,box-shadow] duration-300",
@@ -124,12 +134,12 @@ export function Navbar() {
       >
         <nav
           aria-label="Navigasi utama"
-          className="container-hp flex h-20 items-center gap-4 md:h-21"
+          className="container-hp flex h-[78px] items-center gap-[22px]"
         >
-          <Logo dark />
+          <Logo dark size="compact" />
 
           {/* Desktop menu */}
-          <ul className="hidden items-center gap-1.5 xl:flex">
+          <ul className="hidden items-center gap-[5px] xl:flex">
             {navigation.map((item, i) => {
               const isOpen = openMenu === i;
               const panelId = `${menuBaseId}-panel-${i}`;
@@ -139,8 +149,9 @@ export function Navbar() {
                   c.links.some((l) => l.href === pathname)
                 );
               const itemClasses = cn(
-                "flex cursor-pointer items-center gap-1 rounded-xl px-4 py-2.5 text-[15.5px] font-semibold text-white transition-[background-color,color,box-shadow] duration-200",
-                "hover:bg-white/13 hover:text-champagne hover:shadow-[0_14px_26px_-18px_rgba(0,0,0,0.85)]",
+                "flex cursor-pointer items-center rounded-[11px] px-[13px] py-[9px] text-[11.5px] font-bold text-white uppercase tracking-[0.1em] transition-[background-color,color,box-shadow] duration-200",
+                "hover:bg-white/13 hover:text-champagne hover:shadow-[0_12px_24px_-16px_rgba(0,0,0,0.8)]",
+                "active:translate-y-px active:bg-white/20",
                 (isOpen || active) && "bg-white/15 text-champagne"
               );
 
@@ -153,17 +164,13 @@ export function Navbar() {
                       aria-haspopup="true"
                       aria-controls={panelId}
                       onClick={() => setOpenMenu(isOpen ? null : i)}
-                      onMouseEnter={() => setOpenMenu(i)}
+                      onMouseEnter={() => {
+                        setOpenMenu(i);
+                        setSearchOpen(false);
+                      }}
                       className={itemClasses}
                     >
                       {item.label}
-                      <ChevronDown
-                        className={cn(
-                          "size-3.5 transition-transform duration-200",
-                          isOpen && "rotate-180"
-                        )}
-                        aria-hidden="true"
-                      />
                     </button>
                   ) : (
                     <Link
@@ -175,89 +182,79 @@ export function Navbar() {
                     </Link>
                   )}
 
-                  {/* Mega menu panel — selalu di atas kanvas putih, terlepas
-                      dari warna header, supaya daftar tautan tetap kontras
-                      tinggi dan konsisten di semua rute. */}
+                  {/* Mega menu panel — full-bleed flush di bawah header,
+                      persis spek Masthead (border-top, tanpa jarak/rounded
+                      seperti kartu melayang versi sebelumnya). */}
                   {item.columns && (
                     <AnimatePresence>
                       {isOpen && (
                         <motion.div
                           id={panelId}
-                          initial={{ opacity: 0, y: 8 }}
+                          initial={{ opacity: 0, y: -10 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.18, ease: "easeOut" }}
-                          className="absolute inset-x-0 top-full pt-2"
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.22, ease: [0.2, 0.7, 0.3, 1] }}
+                          className="absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_34px_60px_-34px_rgba(16,26,69,0.4)]"
                         >
-                          <div className="container-hp">
-                            <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_34px_60px_-34px_rgba(16,26,69,0.4)]">
-                              <div className="grid gap-8 p-8 lg:grid-cols-[1fr_1fr_300px]">
-                                {item.columns.map((col) => (
-                                  <div key={col.title}>
-                                    <p className="eyebrow-hp mb-4 text-[11px] text-bronze">
-                                      {col.title}
-                                    </p>
-                                    <ul className="space-y-1">
-                                      {col.links.map((link) => {
-                                        const Icon = link.icon
-                                          ? getIcon(link.icon)
-                                          : null;
-                                        return (
-                                          <li key={link.href}>
-                                            <Link
-                                              href={link.href}
-                                              className="group flex items-start gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-mist"
-                                            >
-                                              {Icon && (
-                                                <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-navy-900/8 text-navy-900 transition-colors duration-200 group-hover:bg-navy-900 group-hover:text-white">
-                                                  <Icon
-                                                    className="size-4"
-                                                    aria-hidden="true"
-                                                  />
-                                                </span>
-                                              )}
-                                              <span>
-                                                <span className="block text-sm font-bold text-ink">
-                                                  {link.label}
-                                                </span>
-                                                {link.description && (
-                                                  <span className="mt-0.5 block text-xs leading-relaxed text-slate-blue">
-                                                    {link.description}
-                                                  </span>
-                                                )}
-                                              </span>
-                                            </Link>
-                                          </li>
-                                        );
-                                      })}
-                                    </ul>
-                                  </div>
-                                ))}
-
-                                {item.featured && (
-                                  <Link
-                                    href={item.featured.href}
-                                    className="group relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-navy-900 p-6 text-white transition-transform duration-300 hover:-translate-y-1"
-                                  >
-                                    <div className="relative">
-                                      <p className="eyebrow-hp text-[11px] text-champagne">
-                                        {item.featured.title}
-                                      </p>
-                                      <p className="mt-2 text-sm leading-relaxed text-white/80">
-                                        {item.featured.description}
-                                      </p>
-                                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-champagne">
-                                        {item.featured.cta}
-                                        <ArrowRight
-                                          className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                                          aria-hidden="true"
-                                        />
-                                      </span>
-                                    </div>
-                                  </Link>
-                                )}
+                          <div className="container-hp flex items-stretch gap-12 pt-[38px] pb-[42px]">
+                            {item.columns.map((col) => (
+                              <div key={col.title} className="min-w-0 max-w-[300px] flex-1">
+                                <p className="eyebrow-hp text-[11px] text-bronze">
+                                  {col.title}
+                                </p>
+                                <ul className="mt-4 grid gap-[11px]">
+                                  {col.links.map((link) => (
+                                    <li key={link.href}>
+                                      <Link
+                                        href={link.href}
+                                        className="block text-[14.5px] leading-[1.35] font-semibold text-ink transition-colors duration-150 hover:text-bronze"
+                                      >
+                                        {link.label}
+                                        {/* Deskripsi tidak dirender secara visual
+                                            (spek Masthead cuma satu baris per
+                                            tautan) — tetap disertakan untuk
+                                            pembaca layar. */}
+                                        {link.description && (
+                                          <span className="sr-only">
+                                            , {link.description}
+                                          </span>
+                                        )}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
-                            </div>
+                            ))}
+
+                            {item.featured && (
+                              <Link
+                                href={item.featured.href}
+                                className="flex w-[300px] shrink-0 flex-col overflow-hidden rounded-2xl bg-navy-900 transition-colors duration-200 hover:bg-navy-700"
+                              >
+                                {item.featured.image && (
+                                  <div className="relative h-[132px] w-full shrink-0">
+                                    <Image
+                                      src={item.featured.image.src}
+                                      alt={item.featured.image.alt}
+                                      fill
+                                      sizes="300px"
+                                      className="object-cover"
+                                    />
+                                  </div>
+                                )}
+                                <span className="flex flex-1 flex-col px-5 pt-[18px] pb-5">
+                                  <span className="eyebrow-hp text-[11px] text-champagne">
+                                    {item.featured.kicker}
+                                  </span>
+                                  <span className="mt-[7px] text-[16.5px] leading-[1.35] font-bold text-white">
+                                    {item.featured.title}
+                                  </span>
+                                  <span className="sr-only">
+                                    {item.featured.description}
+                                  </span>
+                                </span>
+                              </Link>
+                            )}
                           </div>
                         </motion.div>
                       )}
@@ -269,15 +266,26 @@ export function Navbar() {
           </ul>
 
           {/* Right actions */}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => {
+                setSearchOpen((v) => !v);
+                setOpenMenu(null);
+              }}
               aria-label="Cari halaman"
-              className="hidden size-10 cursor-pointer place-items-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 sm:grid"
+              aria-expanded={searchOpen}
+              className={cn(
+                "hidden size-[34px] cursor-pointer place-items-center rounded-full transition-colors duration-150 sm:grid",
+                searchOpen
+                  ? "bg-white/16 text-champagne"
+                  : "text-white/78 hover:bg-white/14 hover:text-champagne active:bg-white/22"
+              )}
             >
-              <Search className="size-4.5" aria-hidden="true" />
+              <Search className="size-4" aria-hidden="true" />
             </button>
+
+            <LanguageToggle />
 
             <Link
               href="/admissions"
@@ -303,6 +311,11 @@ export function Navbar() {
           </div>
         </nav>
       </div>
+
+      {/* Search panel — dropdown di bawah header, bukan modal layar-penuh,
+          persis spek Masthead (`top:calc(100% + 12px)`, melayang di
+          tengah). Sumber data: `searchIndex` (lib/data/navigation.ts). */}
+      <SearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Mobile drawer */}
       <AnimatePresence>
@@ -346,10 +359,38 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Search modal */}
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
+  );
+}
+
+/**
+ * Toggle ID/EN — PARITAS VISUAL dengan Home Masthead.dc.html, BUKAN i18n
+ * fungsional. Situs ini tidak punya satu pun rute atau konten berbahasa
+ * Inggris (lihat AGENTS.md, docs/CONTENT_STRATEGY.md — semua konten
+ * bersumber dan diverifikasi dalam Bahasa Indonesia). Skrip Masthead
+ * sendiri juga tidak menerjemahkan apa pun: `toggleLang` di sana persis
+ * `setState(st => ({lang: st.lang === "ID" ? "EN" : "ID"}))` — cuma
+ * membalik label tombol. Tombol ini meniru itu apa adanya: state lokal
+ * yang mengganti label terlihat, tidak menyambung ke rute atau string
+ * apa pun. Jangan dikira i18n yang "rusak" — memang tidak pernah
+ * fungsional, di desain aslinya maupun di sini.
+ */
+function LanguageToggle() {
+  const [lang, setLang] = useState<"ID" | "EN">("ID");
+  const label =
+    lang === "ID" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+
+  return (
+    <button
+      type="button"
+      onClick={() => setLang((v) => (v === "ID" ? "EN" : "ID"))}
+      title={label}
+      aria-label={label}
+      className="hidden shrink-0 cursor-pointer items-center gap-[7px] rounded-full border border-white/24 bg-transparent py-[6px] pr-3 pl-2.5 text-white/78 transition-colors duration-150 hover:border-champagne/60 hover:bg-white/12 hover:text-champagne active:bg-white/20 sm:flex"
+    >
+      <Globe className="size-4" aria-hidden="true" />
+      <span className="text-[11px] font-bold tracking-[0.12em]">{lang}</span>
+    </button>
   );
 }
 
@@ -359,13 +400,18 @@ function MobileItem({
   item: (typeof navigation)[number];
 }) {
   const [open, setOpen] = useState(false);
+  const labelClasses =
+    "text-[13px] font-extrabold text-ink uppercase tracking-[0.08em]";
 
   if (!item.columns) {
     return (
       <li>
         <Link
           href={item.href!}
-          className="block rounded-xl px-4 py-3.5 text-[15px] font-bold text-ink transition-colors hover:bg-mist"
+          className={cn(
+            "block rounded-xl px-4 py-3.5 transition-colors hover:bg-mist",
+            labelClasses
+          )}
         >
           {item.label}
         </Link>
@@ -379,7 +425,10 @@ function MobileItem({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3.5 text-[15px] font-bold text-ink transition-colors hover:bg-mist"
+        className={cn(
+          "flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3.5 transition-colors hover:bg-mist",
+          labelClasses
+        )}
       >
         {item.label}
         <ChevronDown
@@ -429,62 +478,117 @@ function MobileItem({
   );
 }
 
-function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** Prefix match > word-boundary match > substring match > excluded — mirrors
+ *  Masthead's own `rank()` exactly. */
+function rankResult(label: string, q: string): number {
+  const l = label.toLowerCase();
+  if (l.startsWith(q)) return 0;
+  if (l.split(/[\s&,-]+/).some((w) => w.startsWith(q))) return 1;
+  return l.includes(q) ? 2 : 9;
+}
+
+/** Curated example chips shown when the search box is empty — looked up
+ *  from `searchIndex` itself (not hardcoded hrefs) so a chip can never
+ *  point at a route that doesn't exist or has been renamed. */
+const HINT_LABELS = ["SPMB", "Jurusan", "Kelas Industri", "Beasiswa", "Prestasi"];
+const searchHints: NavLink[] = HINT_LABELS.map((label) =>
+  searchIndex.find((r) => r.label === label)
+).filter((r): r is NavLink => Boolean(r));
+
+/**
+ * Outer shell stays mounted permanently (parent just flips `open`); the
+ * actual panel + its `query` state live in `SearchPanelContent`, which
+ * AnimatePresence mounts/unmounts on each toggle. That mount/unmount cycle
+ * is what resets `query` to "" and focuses the input on every open — no
+ * `useEffect` + `setState` combo needed (and the plain `autoFocus`
+ * attribute already does the right thing on a genuinely fresh mount).
+ */
+function SearchPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <AnimatePresence>
+      {open && <SearchPanelContent onClose={onClose} />}
+    </AnimatePresence>
+  );
+}
+
+function SearchPanelContent({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
-  const results = query.trim()
-    ? searchIndex.filter((p) =>
-        `${p.label} ${p.description ?? ""}`
-          .toLowerCase()
-          .includes(query.trim().toLowerCase())
-      )
-    : searchIndex.slice(0, 6);
+
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? searchIndex
+        .map((r) => ({ r, rank: rankResult(r.label, q) }))
+        .filter((x) => x.rank < 9)
+        .sort((a, b) => a.rank - b.rank || a.r.label.length - b.r.label.length)
+        .slice(0, 7)
+        .map((x) => x.r)
+    : [];
 
   return (
-    <Modal open={open} onClose={onClose} title="Cari di situs ini">
-      <div className="relative">
-        <Search
-          className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-blue"
-          aria-hidden="true"
-        />
+    <motion.div
+      role="search"
+      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+      transition={{ duration: 0.24, ease: [0.2, 0.8, 0.25, 1] }}
+      className="absolute inset-x-0 top-[calc(100%+12px)] z-10 mx-auto w-[min(660px,calc(100%-56px))] overflow-hidden rounded-[22px] bg-white shadow-[0_40px_80px_-40px_rgba(16,26,69,0.55),0_2px_8px_rgba(16,26,69,0.08)]"
+    >
+      <div className="flex items-center gap-3.5 px-6 py-5">
+        <Search className="size-[19px] shrink-0 text-bronze" aria-hidden="true" />
         <input
-          type="search"
+          type="text"
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ketik: ppdb, beasiswa, asrama…"
+          placeholder="Cari jurusan, layanan, prestasi…"
           aria-label="Kata kunci pencarian"
-          className="w-full rounded-sm border border-primary-200 bg-mist py-3.5 pr-4 pl-11 text-sm focus:border-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-100"
+          className="min-w-0 flex-1 border-none bg-transparent text-[19px] font-medium tracking-[-0.01em] text-navy-900 outline-none placeholder:text-slate-blue/50"
         />
+        <span className="shrink-0 text-[10px] font-bold tracking-[0.14em] text-slate-blue/50 uppercase">
+          esc
+        </span>
       </div>
-      <ul className="mt-4 max-h-72 space-y-1 overflow-y-auto" aria-live="polite">
-        {results.length === 0 && (
-          <li className="px-4 py-6 text-center text-sm text-slate-blue">
-            Tidak ada hasil untuk “{query}”.
-          </li>
-        )}
-        {results.map((r) => (
-          <li key={r.href}>
+
+      {q ? (
+        <div className="border-t border-mist p-2" aria-live="polite">
+          {results.map((r) => (
             <Link
+              key={r.href}
               href={r.href}
               onClick={onClose}
-              className="group flex items-center justify-between rounded-sm px-4 py-3 transition-colors hover:bg-primary-50"
+              className="flex items-center justify-between gap-4 rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-mist"
             >
-              <span>
-                <span className="block text-sm font-bold text-ink">{r.label}</span>
-                {r.description && (
-                  <span className="block text-xs text-slate-blue">
-                    {r.description}
-                  </span>
-                )}
+              <span className="text-[15px] leading-snug font-semibold text-ink">
+                {r.label}
               </span>
-              <ArrowRight
-                className="size-4 text-primary-300 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary-800"
-                aria-hidden="true"
-              />
+              {r.description && (
+                <span className="max-w-[45%] shrink-0 truncate text-right text-[11px] font-bold tracking-[0.05em] text-slate-blue uppercase">
+                  {r.description}
+                </span>
+              )}
             </Link>
-          </li>
-        ))}
-      </ul>
-    </Modal>
+          ))}
+          {results.length === 0 && (
+            <p className="px-4 py-4 text-[14.5px] text-slate-blue">
+              Tidak ada hasil untuk &ldquo;{query}&rdquo;. Coba kata lain
+              seperti &ldquo;jurusan&rdquo; atau &ldquo;beasiswa&rdquo;.
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-[7px] border-t border-mist px-[18px] py-4">
+          {searchHints.map((h) => (
+            <Link
+              key={h.href}
+              href={h.href}
+              onClick={onClose}
+              className="rounded-full bg-mist px-3.5 py-2 text-[13px] font-semibold text-slate-blue transition-colors duration-150 hover:bg-navy-900 hover:text-white"
+            >
+              {h.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </motion.div>
   );
 }

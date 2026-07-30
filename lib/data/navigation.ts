@@ -2,6 +2,7 @@ import type { NavItem, NavLink } from "@/types";
 import { majors } from "@/lib/data/majors";
 import { achievements } from "@/lib/data/achievements";
 import { extracurricularTotal } from "@/lib/data/school-record";
+import { photos } from "@/lib/media";
 
 /**
  * Navigasi FINAL — dikunci oleh docs/IA_FINAL.md §7.
@@ -23,6 +24,20 @@ import { extracurricularTotal } from "@/lib/data/school-record";
  * megamenu keempat, sejajar Tentang/Program/Layanan, dengan kolom yang
  * disusun dari `lib/data/achievements.ts` (data terverifikasi) — BUKAN dari
  * daftar prestasi karangan yang ada di skrip desain aslinya.
+ *
+ * Perbaikan header (30 Jul 2026): pass sebelumnya salah mencampur
+ * `Home.dc.html` (sentence-case, tanpa search/lang toggle, cuma "Program"
+ * bermega-menu) dengan `Home Masthead.dc.html` (uppercase tracked, search
+ * panel, lang toggle, keempat item bermega-menu) — klien sudah konfirmasi
+ * `Home Masthead.dc.html` yang jadi acuan tunggal. `featured.kicker` dan
+ * `featured.image` ditambahkan di sini supaya kartu promo mega-menu punya
+ * struktur visual yang sama (gambar di atas, kicker+judul di bawah) —
+ * `image` selalu foto asli dari `lib/media.ts` (Kampus/praktik/prestasi
+ * yang memang sudah dipakai di halaman lain), bukan foto stok placeholder
+ * seperti di skrip desain aslinya. `description`/`cta` dipertahankan
+ * (dirender sebagai teks tersembunyi/`sr-only` di kartu promo) supaya
+ * pengguna pembaca layar tetap dapat konteks penuh yang tidak muncul
+ * secara visual di kartu bergaya Masthead.
  */
 const achievementLinks: NavLink[] = achievements.map((a) => ({
   label: a.title,
@@ -76,11 +91,13 @@ export const navigation: NavItem[] = [
       },
     ],
     featured: {
+      kicker: "Profil",
       title: "Kunjungi Kampus Kami",
       description:
         "Kampus I untuk ruang praktik, Kampus II untuk layanan dan ruang teori.",
       href: "/contact",
       cta: "Lihat Lokasi",
+      image: photos.titanium,
     },
   },
   {
@@ -128,11 +145,13 @@ export const navigation: NavItem[] = [
       },
     ],
     featured: {
+      kicker: "Unggulan",
       title: "Bingung Pilih Jurusan?",
       description:
         "Lihat kode kelas, bidang, dan ke mana lulusan tiap jurusan bekerja.",
       href: "/jurusan",
       cta: "Lihat Jurusan",
+      image: photos.practiceTkr,
     },
   },
   {
@@ -186,11 +205,13 @@ export const navigation: NavItem[] = [
       },
     ],
     featured: {
+      kicker: "Pendaftaran",
       title: "SPMB",
       description:
         "Pendaftaran siswa baru di Kampus I dan Kampus II, atau online.",
       href: "/admissions",
       cta: "Daftar Sekarang",
+      image: photos.campusMood,
     },
   },
   {
@@ -206,10 +227,12 @@ export const navigation: NavItem[] = [
       },
     ],
     featured: {
+      kicker: "Capaian",
       title: "Rekaman capaian",
       description: `${achievements.length} prestasi tercatat, tiap capaian punya sumber dan tahunnya.`,
       href: "/achievements",
       cta: "Lihat semua prestasi",
+      image: photos.achievements,
     },
   },
 ];

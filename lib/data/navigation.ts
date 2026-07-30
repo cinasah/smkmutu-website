@@ -46,6 +46,14 @@ const achievementLinks: NavLink[] = achievements.map((a) => ({
 }));
 
 export const navigation: NavItem[] = [
+  // "Beranda" diminta klien secara eksplisit (30 Jul 2026). Home Masthead.dc.html
+  // sendiri mengandalkan logo sebagai satu-satunya tautan beranda, tapi tautan
+  // teks eksplisit lebih mudah ditemukan — terutama di drawer seluler, tempat
+  // logo tidak ikut tampil.
+  {
+    label: "Beranda",
+    href: "/",
+  },
   {
     label: "Tentang",
     columns: [

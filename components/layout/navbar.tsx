@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Globe, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -202,12 +202,18 @@ export function Navbar() {
                                 <p className="eyebrow-hp text-[11px] text-bronze">
                                   {col.title}
                                 </p>
-                                <ul className="mt-4 grid gap-[11px]">
+                                <ul className="mt-3 grid gap-0.5">
                                   {col.links.map((link) => (
                                     <li key={link.href}>
+                                      {/* Hover = KOTAK berlatar, bukan teks emas
+                                          (permintaan klien 30 Jul 2026: submenu
+                                          harus sekeluarga dengan nav utama, yang
+                                          juga memakai kotak ber-radius). Warna
+                                          teks tetap ink saat hover — emas hanya
+                                          dipakai untuk judul kolom. */}
                                       <Link
                                         href={link.href}
-                                        className="block text-[14.5px] leading-[1.35] font-semibold text-ink transition-colors duration-150 hover:text-bronze"
+                                        className="-mx-3 block rounded-[11px] px-3 py-2.5 text-[14.5px] leading-[1.35] font-semibold text-ink transition-[background-color,box-shadow] duration-150 hover:bg-[#F4F6FB] hover:shadow-[0_14px_24px_-20px_rgba(16,26,69,0.8)] active:bg-[#EAEEF7]"
                                       >
                                         {link.label}
                                         {/* Deskripsi tidak dirender secara visual
@@ -386,11 +392,61 @@ function LanguageToggle() {
       onClick={() => setLang((v) => (v === "ID" ? "EN" : "ID"))}
       title={label}
       aria-label={label}
-      className="hidden shrink-0 cursor-pointer items-center gap-[7px] rounded-full border border-white/24 bg-transparent py-[6px] pr-3 pl-2.5 text-white/78 transition-colors duration-150 hover:border-champagne/60 hover:bg-white/12 hover:text-champagne active:bg-white/20 sm:flex"
+      className="hidden size-[34px] shrink-0 cursor-pointer place-items-center rounded-full ring-1 ring-white/24 transition-[background-color,box-shadow] duration-150 ring-inset hover:bg-white/12 hover:ring-champagne/60 active:bg-white/20 sm:grid"
     >
-      <Globe className="size-4" aria-hidden="true" />
-      <span className="text-[11px] font-bold tracking-[0.12em]">{lang}</span>
+      <FlagIcon lang={lang} />
     </button>
+  );
+}
+
+/**
+ * Bendera bulat 20px — permintaan klien: simbol bendera saja, tanpa label
+ * teks "ID"/"EN". Digambar sebagai SVG inline, bukan emoji: emoji bendera
+ * (🇮🇩/🇬🇧) tidak dirender sama sekali di Windows — Segoe UI Emoji tidak
+ * memuat glyph regional-indicator, jadi yang muncul cuma dua huruf kotak.
+ * SVG juga membuat kedua bendera punya ukuran optis identik.
+ */
+function FlagIcon({ lang }: { lang: "ID" | "EN" }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="size-5 shrink-0 rounded-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id={`flag-clip-${lang}`}>
+          <circle cx="10" cy="10" r="10" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#flag-clip-${lang})`}>
+        {lang === "ID" ? (
+          <>
+            {/* Merah putih — dua bidang horizontal sama tinggi. */}
+            <rect width="20" height="10" fill="#CE1126" />
+            <rect y="10" width="20" height="10" fill="#FFFFFF" />
+          </>
+        ) : (
+          <>
+            {/* Union Jack disederhanakan: palang diagonal putih + merah,
+                lalu salib tegak putih + merah di atasnya. */}
+            <rect width="20" height="20" fill="#012169" />
+            <path
+              d="M0 0 L20 20 M20 0 L0 20"
+              stroke="#FFFFFF"
+              strokeWidth="4"
+            />
+            <path
+              d="M0 0 L20 20 M20 0 L0 20"
+              stroke="#C8102E"
+              strokeWidth="2"
+            />
+            <path d="M10 0 V20 M0 10 H20" stroke="#FFFFFF" strokeWidth="6" />
+            <path d="M10 0 V20 M0 10 H20" stroke="#C8102E" strokeWidth="3.5" />
+          </>
+        )}
+      </g>
+      <circle cx="10" cy="10" r="9.5" fill="none" stroke="rgba(0,0,0,.12)" />
+    </svg>
   );
 }
 
@@ -542,13 +598,30 @@ function SearchPanelContent({ onClose }: { onClose: () => void }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari jurusan, layanan, prestasi…"
           aria-label="Kata kunci pencarian"
-          className="min-w-0 flex-1 border-none bg-transparent text-[19px] font-medium tracking-[-0.01em] text-navy-900 outline-none placeholder:text-slate-blue/50"
+          /* Ring emas global dimatikan HANYA untuk input ini: input
+             di-autofocus begitu panel dibuka, jadi ring 3px mengelilingi
+             kotak selebar panel muncul otomatis tanpa pernah ada aksi
+             keyboard — berisik, dan tidak menambah informasi (kursor teks
+             berkedip sudah jadi penanda fokus bawaan input). Ring fokus tetap
+             aktif penuh untuk tautan hasil dan chip di bawahnya, yang justru
+             dijangkau lewat Tab.
+             `!` (important) wajib: aturan `:focus-visible` di globals.css
+             ditulis TANPA @layer, dan CSS tak-berlapis selalu menang atas
+             utility Tailwind v4 yang hidup di `@layer utilities` — beda
+             specificity tidak menolong di sini. */
+          className="min-w-0 flex-1 border-none bg-transparent text-[19px] font-medium tracking-[-0.01em] text-navy-900 outline-none! placeholder:text-slate-blue/50"
         />
         <span className="shrink-0 text-[10px] font-bold tracking-[0.14em] text-slate-blue/50 uppercase">
           esc
         </span>
       </div>
 
+      {/* Baris hasil sengaja dua baris (judul + keterangan penuh) dan bukan
+          satu baris dengan keterangan terpotong di kanan seperti versi
+          sebelumnya: keterangan terpotong tidak terbaca DAN mempersempit
+          area klik. Sekarang tiap baris jadi target klik ±60px tinggi
+          penuh-lebar, dengan panah yang bergeser saat hover sebagai
+          penanda bahwa baris itu bisa diklik. */}
       {q ? (
         <div className="border-t border-mist p-2" aria-live="polite">
           {results.map((r) => (
@@ -556,37 +629,50 @@ function SearchPanelContent({ onClose }: { onClose: () => void }) {
               key={r.href}
               href={r.href}
               onClick={onClose}
-              className="flex items-center justify-between gap-4 rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-mist"
+              className="group flex items-center gap-4 rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-mist"
             >
-              <span className="text-[15px] leading-snug font-semibold text-ink">
-                {r.label}
-              </span>
-              {r.description && (
-                <span className="max-w-[45%] shrink-0 truncate text-right text-[11px] font-bold tracking-[0.05em] text-slate-blue uppercase">
-                  {r.description}
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] leading-snug font-semibold text-ink">
+                  {r.label}
                 </span>
-              )}
+                {r.description && (
+                  <span className="mt-0.5 block truncate text-[13px] leading-snug text-slate-blue">
+                    {r.description}
+                  </span>
+                )}
+              </span>
+              <ArrowRight
+                className="size-4 shrink-0 text-slate-blue/40 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-bronze"
+                aria-hidden="true"
+              />
             </Link>
           ))}
           {results.length === 0 && (
-            <p className="px-4 py-4 text-[14.5px] text-slate-blue">
-              Tidak ada hasil untuk &ldquo;{query}&rdquo;. Coba kata lain
-              seperti &ldquo;jurusan&rdquo; atau &ldquo;beasiswa&rdquo;.
+            <p className="px-4 py-5 text-center text-[14.5px] leading-relaxed text-slate-blue">
+              Tidak ada hasil untuk &ldquo;{query}&rdquo;.
+              <br />
+              Coba kata lain seperti &ldquo;jurusan&rdquo; atau
+              &ldquo;beasiswa&rdquo;.
             </p>
           )}
         </div>
       ) : (
-        <div className="flex flex-wrap gap-[7px] border-t border-mist px-[18px] py-4">
-          {searchHints.map((h) => (
-            <Link
-              key={h.href}
-              href={h.href}
-              onClick={onClose}
-              className="rounded-full bg-mist px-3.5 py-2 text-[13px] font-semibold text-slate-blue transition-colors duration-150 hover:bg-navy-900 hover:text-white"
-            >
-              {h.label}
-            </Link>
-          ))}
+        <div className="border-t border-mist px-5 pt-4 pb-5">
+          <p className="eyebrow-hp text-[10px] text-slate-blue/70">
+            Pencarian populer
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {searchHints.map((h) => (
+              <Link
+                key={h.href}
+                href={h.href}
+                onClick={onClose}
+                className="rounded-full bg-mist px-4 py-2.5 text-[13.5px] font-semibold text-slate-blue transition-colors duration-150 hover:bg-navy-900 hover:text-white"
+              >
+                {h.label}
+              </Link>
+            ))}
+          </div>
         </div>
       )}
     </motion.div>

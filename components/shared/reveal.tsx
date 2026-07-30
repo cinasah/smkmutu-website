@@ -15,21 +15,27 @@ interface RevealProps {
   once?: boolean;
 }
 
+/* Redesign sprint: offsets 36px→16px and duration 0.7s→0.42s
+   (docs/MOTION_SYSTEM.md §4 — "slow" entrance token). Large offsets and long
+   durations draw attention to the animation instead of the content; at 16px
+   the motion reads as a settle, not a slide. */
 const offsets: Record<RevealVariant, { x?: number; y?: number; scale?: number; filter?: string }> = {
-  up: { y: 36 },
-  down: { y: -36 },
-  left: { x: 36 },
-  right: { x: -36 },
-  zoom: { scale: 0.92 },
-  blur: { filter: "blur(12px)" },
+  up: { y: 16 },
+  down: { y: -16 },
+  left: { x: 16 },
+  right: { x: -16 },
+  zoom: { scale: 0.96 },
+  blur: { filter: "blur(8px)" },
 };
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 /** Scroll-triggered entrance animation wrapper (fade + slide/zoom/blur). */
 export function Reveal({
   children,
   variant = "up",
   delay = 0,
-  duration = 0.7,
+  duration = 0.42,
   className,
   once = true,
 }: RevealProps) {
@@ -48,7 +54,7 @@ export function Reveal({
       y: 0,
       scale: 1,
       filter: "blur(0px)",
-      transition: { duration, delay, ease: [0.21, 0.65, 0.36, 1] },
+      transition: { duration, delay, ease: EASE_OUT },
     },
   };
 
@@ -105,11 +111,11 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 28 },
+        hidden: { opacity: 0, y: 16 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.6, ease: [0.21, 0.65, 0.36, 1] },
+          transition: { duration: 0.42, ease: EASE_OUT },
         },
       }}
     >

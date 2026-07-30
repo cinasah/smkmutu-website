@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { PageHero } from "@/components/shared/page-hero";
-import { PlaceholderImage } from "@/components/shared/placeholder-image";
+import { MediaFrame } from "@/components/shared/media-frame";
 import { Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
-import { getIcon } from "@/lib/icon-map";
 import { getLevel, levels } from "@/lib/data/levels";
 import { createMetadata } from "@/lib/seo";
 
@@ -56,34 +55,35 @@ export default async function LevelPage({
       />
 
       {/* Highlights */}
-      <section className="section-pad bg-white">
+      <section className="pad-normal">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2">
           <Reveal variant="right">
             <div className="relative">
-              <div className="aspect-4/3 overflow-hidden rounded-4xl shadow-lift">
-                <PlaceholderImage spec={level.image} />
-              </div>
+              {/* Arsip sekolah tidak punya foto asrama, jadi di sini dipakai
+                  panel jujur — bukan gradien yang menyamar jadi foto. */}
+              <MediaFrame
+                ratio="editorial"
+                caption="Kegiatan siswa di SMK Mutu Boarding School — menunggu dokumentasi resmi sekolah"
+              />
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -left-5 -z-10 size-44 rounded-4xl bg-gold-400"
+                className="absolute -bottom-5 -left-5 -z-10 size-44 bg-gold-400"
               />
             </div>
           </Reveal>
           <div>
             <Reveal>
-              <p className="eyebrow text-gold-600">Keunggulan {level.short}</p>
+              <p className="eyebrow text-gold-700">Keunggulan {level.short}</p>
               <h2 className="heading-2 mt-4 text-ink">
-                Apa yang Membuat Jenjang Ini Istimewa
+                Apa yang Membuat Jalur Ini Istimewa
               </h2>
             </Reveal>
             <Stagger className="mt-9 grid gap-5 sm:grid-cols-2">
               {level.highlights.map((h) => {
-                const Icon = getIcon(h.icon);
                 return (
                   <StaggerItem key={h.title}>
-                    <article className="h-full rounded-3xl border border-line bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lift">
-                      <span className="grid size-11 place-items-center rounded-xl bg-primary-100 text-primary-800">
-                        <Icon className="size-5" aria-hidden="true" />
+                    <article className="h-full border border-line bg-white p-5 transition-all duration-300 hover:border-primary-200">
+                      <span className="grid size-11 place-items-center bg-primary-100 text-primary-800">
                       </span>
                       <h3 className="mt-4 text-[15px] font-bold text-ink">
                         {h.title}
@@ -101,7 +101,7 @@ export default async function LevelPage({
       </section>
 
       {/* Curriculum list */}
-      <section className="section-pad bg-mist">
+      <section className="pad-normal">
         <div className="container-site">
           <SectionHeading
             eyebrow="Kurikulum"
@@ -111,8 +111,8 @@ export default async function LevelPage({
           <Stagger className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
             {level.curriculum.map((c, i) => (
               <StaggerItem key={c}>
-                <div className="flex h-full gap-4 rounded-3xl border border-line bg-white p-6 shadow-soft">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-800 text-sm font-extrabold text-gold-400">
+                <div className="flex h-full gap-4 border border-line bg-white p-6">
+                  <span className="grid size-9 shrink-0 place-items-center bg-primary-800 text-sm font-semibold text-gold-400">
                     {i + 1}
                   </span>
                   <p className="pt-1 text-sm font-semibold leading-relaxed text-ink">
@@ -126,10 +126,10 @@ export default async function LevelPage({
       </section>
 
       {/* Other levels */}
-      <section className="section-pad bg-white">
+      <section className="pad-normal">
         <div className="container-site">
           <SectionHeading
-            eyebrow="Jenjang Lainnya"
+            eyebrow="Jalur Lainnya"
             title="Lanjutkan Menjelajah"
           />
           <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">

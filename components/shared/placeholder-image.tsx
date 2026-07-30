@@ -2,32 +2,16 @@ import { getIcon } from "@/lib/icon-map";
 import { cn } from "@/lib/utils";
 import type { ImageSpec } from "@/types";
 
-const tones: Record<ImageSpec["tone"], { bg: string; icon: string; deco: string }> = {
-  blue: {
-    bg: "from-primary-800 via-primary-700 to-primary-500",
-    icon: "text-white/25",
-    deco: "bg-gold-400/25",
-  },
-  gold: {
-    bg: "from-gold-500 via-gold-400 to-gold-300",
-    icon: "text-primary-950/20",
-    deco: "bg-white/35",
-  },
-  sky: {
-    bg: "from-primary-400 via-primary-300 to-primary-100",
-    icon: "text-primary-900/20",
-    deco: "bg-white/40",
-  },
-  sand: {
-    bg: "from-gold-800 via-gold-700 to-gold-500",
-    icon: "text-white/25",
-    deco: "bg-gold-200/30",
-  },
-  night: {
-    bg: "from-primary-950 via-primary-900 to-primary-700",
-    icon: "text-gold-400/30",
-    deco: "bg-gold-400/15",
-  },
+/* Redesign sprint: flat tone fill, no gradient mesh. Each tone still reads as
+   a distinct category (spiritual content vs. academic vs. facilities), but
+   the surface itself no longer tries to look like a blurred photo — it reads
+   as a placeholder, honestly, the same way MediaFrame does. */
+const tones: Record<ImageSpec["tone"], { bg: string; icon: string; border: string }> = {
+  blue: { bg: "bg-primary-700", icon: "text-white/30", border: "border-white/15" },
+  gold: { bg: "bg-gold-400", icon: "text-primary-950/25", border: "border-primary-950/10" },
+  sky: { bg: "bg-primary-100", icon: "text-primary-800/25", border: "border-primary-800/10" },
+  sand: { bg: "bg-gold-700", icon: "text-white/30", border: "border-white/15" },
+  night: { bg: "bg-primary-950", icon: "text-gold-400/30", border: "border-white/10" },
 };
 
 interface PlaceholderImageProps {
@@ -38,9 +22,11 @@ interface PlaceholderImageProps {
 }
 
 /**
- * Premium visual placeholder standing in for a real photo.
- * The full AI-generation prompt is preserved in `spec.prompt`
- * (also exposed via the `title` attribute for content editors).
+ * Honest visual placeholder standing in for a real photo — a flat tone panel
+ * with a category icon and label, not a gradient/blob mesh pretending to be
+ * a photograph. Same visual language as MediaFrame (docs/PHOTOGRAPHY_GUIDE.md
+ * §2); this variant adds the tone system the rest of the content layer
+ * already keys off (`ImageSpec.tone`).
  */
 export function PlaceholderImage({ spec, className, hideLabel }: PlaceholderImageProps) {
   const tone = tones[spec.tone];
@@ -52,49 +38,23 @@ export function PlaceholderImage({ spec, className, hideLabel }: PlaceholderImag
       aria-label={spec.alt}
       title={`Deskripsi gambar: ${spec.prompt}`}
       className={cn(
-        "relative isolate flex size-full items-center justify-center overflow-hidden bg-linear-to-br",
+        "relative isolate flex size-full items-center justify-center overflow-hidden border",
         tone.bg,
+        tone.border,
         className
       )}
     >
-      {/* Decorative geometry */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute -top-12 -right-12 size-48 rounded-full blur-2xl",
-          tone.deco
-        )}
-      />
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute -bottom-16 -left-10 size-56 rounded-full blur-3xl",
-          tone.deco
-        )}
-      />
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 size-full opacity-[0.07]"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <pattern id="ph-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M28 0H0v28" fill="none" stroke="white" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#ph-grid)" />
-      </svg>
-
       {Icon && (
+        // eslint-disable-next-line react-hooks/static-components -- see ProgramCard in components/shared/cards.tsx for rationale.
         <Icon
           aria-hidden="true"
-          className={cn("size-14 sm:size-20", tone.icon)}
-          strokeWidth={1.2}
+          className={cn("size-10 sm:size-14", tone.icon)}
+          strokeWidth={1.25}
         />
       )}
 
       {spec.label && !hideLabel && (
-        <span className="glass absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide text-primary-900">
+        <span className="absolute bottom-3 left-3 rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink shadow-soft">
           {spec.label}
         </span>
       )}

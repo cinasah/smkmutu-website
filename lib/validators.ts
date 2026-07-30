@@ -16,7 +16,7 @@ export type ContactValues = z.infer<typeof contactSchema>;
 export const admissionSchema = z.object({
   studentName: z.string().min(3, "Nama lengkap minimal 3 karakter"),
   birthDate: z.string().min(1, "Tanggal lahir wajib diisi"),
-  level: z.string().min(1, "Silakan pilih jenjang"),
+  level: z.string().min(1, "Silakan pilih jalur"),
   previousSchool: z.string().min(3, "Nama sekolah asal minimal 3 karakter"),
   parentName: z.string().min(3, "Nama orang tua minimal 3 karakter"),
   email: z.email("Alamat email tidak valid"),

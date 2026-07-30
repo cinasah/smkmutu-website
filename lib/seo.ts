@@ -46,7 +46,10 @@ export function organizationJsonLd() {
     name: site.name,
     alternateName: site.shortName,
     url: site.url,
-    logo: `${site.url}/icon.svg`,
+    // P0C (26 Jul 2026): /icon.svg never existed — JSON-LD "logo" 404'd.
+    // /logo.png is the actual asset until a real SVG logo is available
+    // (docs/BRAND_GUIDE.md §6).
+    logo: `${site.url}/logo.png`,
     description: site.description,
     foundingDate: String(site.founded),
     email: site.email,

@@ -5,7 +5,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn("skeleton rounded-2xl", className)}
+      className={cn("skeleton rounded-sm", className)}
     />
   );
 }
@@ -13,7 +13,7 @@ export function Skeleton({ className }: { className?: string }) {
 /** Card-shaped skeleton used by route loading states. */
 export function CardSkeleton() {
   return (
-    <div className="space-y-4 rounded-3xl border border-line bg-white p-5">
+    <div className="space-y-4 rounded-sm border border-line bg-white p-5">
       <Skeleton className="aspect-4/3 w-full" />
       <Skeleton className="h-4 w-1/3" />
       <Skeleton className="h-6 w-full" />

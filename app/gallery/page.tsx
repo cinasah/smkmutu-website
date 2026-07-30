@@ -22,7 +22,7 @@ export default function GalleryPage() {
         crumbs={[{ label: "Galeri", href: "/gallery" }]}
       />
 
-      <section className="section-pad bg-white">
+      <section className="pad-normal">
         <div className="container-site">
           <Reveal>
             <GalleryGrid />

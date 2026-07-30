@@ -34,11 +34,13 @@ export function Carousel({
     autoplay ? [Autoplay({ delay: 5000, stopOnInteraction: true })] : []
   );
   const [selected, setSelected] = useState(0);
-  const [count, setCount] = useState(0);
+  // Derived at render time from the slide count we're already given — no
+  // need to ask embla and setState for something we can compute directly
+  // (also avoids a react-hooks/set-state-in-effect violation).
+  const count = Children.count(children);
 
   useEffect(() => {
     if (!emblaApi) return;
-    setCount(emblaApi.scrollSnapList().length);
     const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
     emblaApi.on("select", onSelect);
     onSelect();

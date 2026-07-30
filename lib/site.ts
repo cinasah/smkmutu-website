@@ -19,17 +19,23 @@ export const site = {
     province: "Jawa Timur",
     postal: "65174",
   },
-  phone: "(0341) 879751",
-  // TODO: konfirmasi nomor WhatsApp & email resmi sekolah sebelum publikasi.
+  // Content sweep — dikoreksi terhadap situs resmi sekolah (arsip 2026-02-02):
+  // telepon sebelumnya tertulis (0341) 879751; footer situs sekolah dan
+  // halaman PPDB-nya sama-sama menulis (0341) 879370.
+  phone: "(0341) 879370",
+  // Cocok dengan nomor panitia pendaftaran Kampus II di halaman PPDB resmi.
   whatsapp: "0813-3471-4894",
   email: "info@smkmutumalang.sch.id",
-  admissionEmail: "ppdb@smkmutumalang.sch.id",
-  hours: "Senin – Sabtu, 07.00 – 15.30 WIB",
+  // Content sweep — dikoreksi terhadap tautan sosial di footer situs resmi.
+  // Tiga dari empat handle sebelumnya salah: youtube dan tiktok ditulis
+  // @smkmutumalang (asli: @smkmutuofficial), facebook ditulis smkmutumalang
+  // (asli: smkmuh7gdl). Akun yang salah di JSON-LD `sameAs` mengarahkan
+  // Google ke profil pihak lain.
   social: {
-    instagram: "https://instagram.com/smkmutumalang",
-    youtube: "https://youtube.com/@smkmutumalang",
-    facebook: "https://facebook.com/smkmutumalang",
-    tiktok: "https://tiktok.com/@smkmutumalang",
+    instagram: "https://www.instagram.com/smkmutumalang",
+    youtube: "https://www.youtube.com/@smkmutuofficial",
+    facebook: "https://www.facebook.com/smkmuh7gdl",
+    tiktok: "https://www.tiktok.com/@smkmutuofficial",
   },
   founded: 1994,
   accreditation: "Terakreditasi A — BAN-S/M",

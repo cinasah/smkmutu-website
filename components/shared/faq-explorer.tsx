@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Accordion } from "@/components/ui/accordion";
-import { faqs } from "@/lib/data/misc";
+import { faqs } from "@/lib/data/faq";
 import { cn } from "@/lib/utils";
 
 const categories = ["Semua", "Umum", "Pendaftaran", "Asrama", "Biaya"] as const;

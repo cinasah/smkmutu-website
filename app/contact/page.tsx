@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Hubungi Kami",
   description:
-    "Hubungi SMK Muhammadiyah 7 Gondanglegi — alamat kampus, telepon, WhatsApp, email, jam layanan, dan formulir kontak.",
+    "Hubungi SMK Muhammadiyah 7 Gondanglegi — alamat Kampus I dan Kampus II, telepon, WhatsApp, email, dan formulir kontak.",
   path: "/contact",
 });
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Kontak"
         title="Pintu Kami Selalu Terbuka"
-        description="Untuk pertanyaan PPDB, kunjungan kampus, kemitraan, atau apa pun — sampaikan, kami siap membantu."
+        description="Untuk pertanyaan SPMB, kunjungan kampus, kemitraan, atau apa pun — sampaikan, kami siap membantu."
         crumbs={[{ label: "Kontak", href: "/contact" }]}
       />
       <ContactSection />

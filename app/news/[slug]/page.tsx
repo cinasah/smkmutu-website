@@ -58,7 +58,7 @@ export default async function NewsDetailPage({
         ]}
       />
 
-      <article className="section-pad bg-white">
+      <article className="pad-normal">
         <div className="container-site">
           <div className="mx-auto max-w-3xl">
             <Reveal>
@@ -77,7 +77,7 @@ export default async function NewsDetailPage({
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="mt-8 aspect-video overflow-hidden rounded-4xl shadow-card">
+              <div className="mt-8 aspect-video overflow-hidden">
                 <PlaceholderImage spec={post.image} />
               </div>
             </Reveal>

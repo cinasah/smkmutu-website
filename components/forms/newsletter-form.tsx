@@ -25,7 +25,7 @@ export function NewsletterForm() {
     return (
       <p
         role="status"
-        className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3.5 text-sm font-semibold text-gold-300"
+        className="flex items-center gap-2 rounded-sm bg-white/10 px-4 py-3.5 text-sm font-semibold text-gold-300"
       >
         <CheckCircle className="size-4" aria-hidden="true" />
         Terima kasih! Anda telah berlangganan kabar SMK Mutu.

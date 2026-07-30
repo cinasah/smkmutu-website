@@ -8,10 +8,14 @@ import { Button } from "@/components/ui/button";
 import { SelectField, TextField, TextareaField } from "@/components/ui/field";
 import { admissionSchema, type AdmissionValues } from "@/lib/validators";
 
+/**
+ * Content sweep: label "SMK — Reguler" dihapus. "Jalur Reguler" bukan nama
+ * program yang pernah dipakai sekolah — itu bingkai buatan dari template
+ * sekolah asrama. Yang nyata adalah pilihan tinggal di asrama atau tidak.
+ */
 const levelOptions = [
-  { value: "sd", label: "SD — Sekolah Dasar (fullday)" },
-  { value: "smp", label: "SMP — Boarding" },
-  { value: "sma", label: "SMA — Boarding" },
+  { value: "tanpa-asrama", label: "Tanpa asrama" },
+  { value: "boarding", label: "Dengan asrama (Boarding School)" },
 ];
 
 export function AdmissionForm() {
@@ -23,7 +27,7 @@ export function AdmissionForm() {
   } = useForm<AdmissionValues>({ resolver: zodResolver(admissionSchema) });
 
   async function onSubmit() {
-    // Simulated submit — connect to your PPDB backend here.
+    // Simulated submit — connect to your SPMB backend here.
     await new Promise((r) => setTimeout(r, 1100));
     setDone(true);
   }
@@ -32,14 +36,14 @@ export function AdmissionForm() {
     return (
       <div
         role="status"
-        className="grid place-items-center gap-4 rounded-3xl border border-primary-100 bg-primary-50 p-10 text-center"
+        className="grid place-items-center gap-4 border border-primary-100 bg-primary-50 p-10 text-center"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-primary-800 text-white">
+        <span className="grid size-16 place-items-center bg-primary-800 text-white">
           <CheckCircle className="size-8" aria-hidden="true" />
         </span>
         <h3 className="heading-4 text-ink">Pendaftaran Awal Berhasil!</h3>
         <p className="max-w-md text-sm leading-relaxed text-slate-blue">
-          Data Anda telah kami terima. Tim PPDB akan menghubungi Anda melalui
+          Data Anda telah kami terima. Tim SPMB akan menghubungi Anda melalui
           WhatsApp dalam 1×24 jam untuk verifikasi berkas dan penjadwalan
           asesmen. Sampai jumpa di kampus SMK Mutu!
         </p>
@@ -69,9 +73,9 @@ export function AdmissionForm() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField
-            label="Jenjang yang Dituju"
+            label="Jalur yang Dituju"
             required
-            placeholder="Pilih jenjang"
+            placeholder="Pilih jalur"
             options={levelOptions}
             error={errors.level?.message}
             {...register("level")}
@@ -134,7 +138,7 @@ export function AdmissionForm() {
         />
       </fieldset>
 
-      <div className="rounded-2xl bg-mist p-4">
+      <div className="rounded-sm bg-mist p-4">
         <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-blue">
           <input
             type="checkbox"
@@ -151,7 +155,7 @@ export function AdmissionForm() {
           </span>
         </label>
         {errors.agreement && (
-          <p role="alert" className="mt-2 pl-7 text-xs font-medium text-red-500">
+          <p role="alert" className="mt-2 pl-7 text-xs font-medium text-danger">
             {errors.agreement.message}
           </p>
         )}

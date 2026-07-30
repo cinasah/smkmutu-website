@@ -9,9 +9,9 @@ import { SelectField, TextField, TextareaField } from "@/components/ui/field";
 import { contactSchema, type ContactValues } from "@/lib/validators";
 
 const subjects = [
-  { value: "ppdb", label: "Informasi PPDB" },
+  { value: "spmb", label: "Informasi SPMB" },
   { value: "beasiswa", label: "Beasiswa" },
-  { value: "kunjungan", label: "Campus Tour / Kunjungan" },
+  { value: "kunjungan", label: "Kunjungan Kampus" },
   { value: "kemitraan", label: "Kemitraan" },
   { value: "lainnya", label: "Lainnya" },
 ];
@@ -34,9 +34,9 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="grid place-items-center gap-4 rounded-3xl border border-primary-100 bg-primary-50 p-10 text-center"
+        className="grid place-items-center gap-4 border border-primary-100 bg-primary-50 p-10 text-center"
       >
-        <span className="grid size-16 place-items-center rounded-full bg-primary-800 text-white">
+        <span className="grid size-16 place-items-center bg-primary-800 text-white">
           <CheckCircle className="size-8" aria-hidden="true" />
         </span>
         <h3 className="heading-4 text-ink">Pesan Terkirim!</h3>

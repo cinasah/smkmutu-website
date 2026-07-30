@@ -51,7 +51,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
             transition={{ type: "spring", stiffness: 300, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              "w-full max-w-xl rounded-3xl bg-white p-6 shadow-lift outline-none sm:p-8",
+              "w-full max-w-xl rounded-sm bg-white p-6 shadow-lift outline-none sm:p-8",
               className
             )}
           >

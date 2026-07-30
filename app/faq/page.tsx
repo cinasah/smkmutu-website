@@ -4,7 +4,7 @@ import { FaqExplorer } from "@/components/shared/faq-explorer";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageHero } from "@/components/shared/page-hero";
 import { Reveal } from "@/components/shared/reveal";
-import { faqs } from "@/lib/data/misc";
+import { faqs } from "@/lib/data/faq";
 import { createMetadata, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -25,7 +25,7 @@ export default function FaqPage() {
         crumbs={[{ label: "FAQ", href: "/faq" }]}
       />
 
-      <section className="section-pad bg-white">
+      <section className="pad-normal">
         <div className="container-site">
           <Reveal>
             <FaqExplorer />

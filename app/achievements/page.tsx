@@ -1,98 +1,184 @@
 import type { Metadata } from "next";
-import { Counter } from "@/components/shared/counter";
 import { CtaBanner } from "@/components/shared/cta-banner";
+import Image from "next/image";
 import { PageHero } from "@/components/shared/page-hero";
-import { Stagger, StaggerItem } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { Badge } from "@/components/ui/badge";
-import { getIcon } from "@/lib/icon-map";
-import { achievements } from "@/lib/data/misc";
+import { Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
+import { achievements } from "@/lib/data/achievements";
+import { photos } from "@/lib/media";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Prestasi Siswa",
   description:
-    "Prestasi siswa SMK Mutu di kancah provinsi, nasional, dan internasional — olimpiade sains, robotik, debat, tahfizh, seni, dan olahraga.",
+    "Prestasi SMK Muhammadiyah 7 Gondanglegi di kancah nasional dan internasional — robotik, desain, tenis meja, dan Hizbul Wathan.",
   path: "/achievements",
 });
 
-const summary = [
-  { value: 40, suffix: "+", label: "Prestasi per tahun" },
-  { value: 12, suffix: "", label: "Medali internasional" },
-  { value: 27, suffix: "", label: "Medali nasional" },
-  { value: 60, suffix: "+", label: "Juara provinsi" },
-];
+/**
+ * Watak halaman: TIMELINE & SHOWCASE.
+ *
+ * Prestasi punya satu properti yang tidak dimiliki halaman lain: TAHUN. Maka
+ * tahun jadi tulang punggung tata letaknya — diurutkan menurun, dicetak besar
+ * dan mono di rel kiri, sehingga halaman terbaca sebagai garis waktu, bukan
+ * dinding kartu identik. Prestasi internasional ditandai rule emas; itu satu-
+ * satunya penanda hierarki yang dibutuhkan, jadi Badge tidak lagi dipakai.
+ *
+ * NOTE (P0A, 26 Jul 2026): removed a "40+ prestasi/tahun, 12 medali
+ * internasional…" counter block — those numbers were never verified.
+ */
+const byYearDesc = [...achievements].sort((a, b) => b.year.localeCompare(a.year));
 
-const scopeVariant = {
-  Internasional: "gold",
-  Nasional: "primary",
-  Provinsi: "outline",
-} as const;
+const internationalCount = achievements.filter(
+  (a) => a.scope === "Internasional"
+).length;
 
 export default function AchievementsPage() {
   return (
     <>
       <PageHero
         eyebrow="Prestasi"
-        title="Panggung demi Panggung yang Ditaklukkan"
-        description="Setiap medali adalah cerita tentang kerja keras siswa, kesabaran pembina, dan doa keluarga."
+        title="Catatan Prestasi"
+        description="Setiap capaian di halaman ini punya nama ajang dan tahunnya, dan bersumber dari laporan publik yang dapat diverifikasi."
         crumbs={[{ label: "Prestasi", href: "/achievements" }]}
+        meta={[
+          { label: "Tercatat", value: `${achievements.length} capaian` },
+          { label: "Internasional", value: `${internationalCount} capaian` },
+          {
+            label: "Rentang",
+            value: `${byYearDesc[byYearDesc.length - 1]?.year}–${byYearDesc[0]?.year}`,
+          },
+        ]}
       />
 
-      {/* Summary counters */}
-      <section className="bg-primary-950 pb-20">
+      {/* Garis waktu: tahun sebagai tulang punggung. */}
+      <section className="pad-normal">
         <div className="container-site">
-          <Stagger className="glass-dark grid grid-cols-2 gap-px overflow-hidden rounded-4xl lg:grid-cols-4">
-            {summary.map((s) => (
-              <StaggerItem key={s.label} className="p-8 text-center sm:p-10">
-                <p className="text-4xl font-extrabold text-gold-400">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-[13px] font-medium text-primary-100/70">
-                  {s.label}
-                </p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <ol className="border-t-3 border-gold-400">
+            {byYearDesc.map((a) => {
+              const isInternational = a.scope === "Internasional";
+              return (
+                <li key={a.title}>
+                  <Reveal>
+                    <article className="rail-grid border-b border-line py-8">
+                      <div className="flex items-baseline gap-4 lg:block">
+                        <span className="font-mono text-4xl font-bold tracking-tight text-primary-800 tabular-nums xl:text-5xl">
+                          {a.year}
+                        </span>
+                        <span
+                          className={
+                            isInternational
+                              ? "rail-meta mt-2 block font-bold tracking-widest text-gold-700 uppercase"
+                              : "rail-meta mt-2 block tracking-widest uppercase"
+                          }
+                        >
+                          {a.scope}
+                        </span>
+                      </div>
+
+                      <div
+                        className={
+                          isInternational
+                            ? "rule-gold measure pt-5"
+                            : "measure border-t border-line pt-5"
+                        }
+                      >
+                        <h2 className="heading-3 flex gap-3 text-ink">
+                          {a.title}
+                        </h2>
+                        <p className="rail-meta mt-3">
+                          {a.student} · {a.level}
+                        </p>
+                      </div>
+                    </article>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      {/* Trophy wall */}
-      <section className="section-pad bg-white">
+      {/* Showcase — slot dokumentasi, proporsi final. */}
+      <section className="pad-tight">
         <div className="container-site">
-          <SectionHeading
-            eyebrow="Dinding Prestasi"
-            title="Torehan Terbaru 2024–2026"
-            description="Cuplikan pencapaian terbaik siswa kami dalam tiga tahun terakhir."
-          />
-          <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {achievements.map((a) => {
-              const Icon = getIcon(a.icon);
-              return (
-                <StaggerItem key={a.title}>
-                  <article className="group h-full rounded-3xl border border-line bg-white p-6 shadow-soft transition-all duration-400 hover:-translate-y-1.5 hover:border-gold-300 hover:shadow-lift">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-gold-100 text-gold-700 transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <Badge variant={scopeVariant[a.scope]}>{a.scope}</Badge>
-                    </div>
-                    <h3 className="mt-4 font-bold text-ink">{a.title}</h3>
-                    <p className="mt-2 text-sm text-slate-blue">
-                      {a.student} · {a.level}
-                    </p>
-                    <p className="mt-1 text-xs font-bold text-gold-600">{a.year}</p>
-                  </article>
-                </StaggerItem>
-              );
-            })}
+          <Reveal className="rail-grid items-start border-t border-line pt-8">
+            <p className="rail-meta tracking-widest text-slate-blue/70 uppercase">
+              Dokumentasi
+            </p>
+            <p className="measure text-sm leading-relaxed text-slate-blue">
+              Foto berikut berasal dari dokumentasi resmi sekolah. Tidak semua
+              capaian di atas punya fotonya; yang belum ada tidak kami
+              gantikan dengan gambar lain.
+            </p>
+          </Reveal>
+          {/* Dua foto resmi, ukuran tidak sama besar — yang bercerita
+              paling kuat (piala, wajah siswa) diberi porsi dua kolom. */}
+          <Stagger className="mt-10 grid gap-4 md:grid-cols-3">
+            <StaggerItem className="md:col-span-2">
+              <div className="relative aspect-3/2 overflow-hidden">
+                <Image
+                  src={photos.achievements.src}
+                  alt={photos.achievements.alt}
+                  fill
+                  sizes="(min-width: 768px) 66vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="rail-meta mt-3">{photos.achievements.alt}</p>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="relative aspect-4/5 overflow-hidden">
+                <Image
+                  src={photos.robotThailand.src}
+                  alt={photos.robotThailand.alt}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <p className="rail-meta mt-3">Asian Junior Robot Contest, Thailand</p>
+            </StaggerItem>
+          </Stagger>
+
+          {/* Dua dokumentasi tambahan: robot rakitan siswa dan bidang lomba
+              Auto Body Repair di LKS Kabupaten Malang — keduanya cocok dengan
+              capaian yang tercatat di garis waktu di atas. */}
+          <Stagger className="mt-4 grid gap-4 md:grid-cols-2">
+            <StaggerItem>
+              <div className="relative aspect-16/9 overflow-hidden bg-mist">
+                <Image
+                  src={photos.lksBodyRepair.src}
+                  alt={photos.lksBodyRepair.alt}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="rail-meta mt-3">
+                LKS SMK Tingkat Kabupaten Malang — bidang Auto Body Repair
+              </p>
+            </StaggerItem>
+            <StaggerItem>
+              <div className="relative aspect-16/9 overflow-hidden bg-mist">
+                <Image
+                  src={photos.studentRobot.src}
+                  alt={photos.studentRobot.alt}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <p className="rail-meta mt-3">
+                Robot rakitan siswa — roda mecanum, kontroler National Instruments
+              </p>
+            </StaggerItem>
           </Stagger>
         </div>
       </section>
 
       <CtaBanner
-        title="Anak Anda Bisa Menjadi Cerita Berikutnya"
-        description="Dengan pembinaan berjenjang dan mentor berpengalaman, setiap siswa punya jalannya menuju panggung prestasi."
+        title="Anak Anda Bisa Menjadi Catatan Berikutnya"
+        description="Ekstrakurikuler robotik, tapak suci, dan panahan terbuka untuk seluruh siswa."
       />
     </>
   );

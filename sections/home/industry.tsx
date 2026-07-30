@@ -4,34 +4,33 @@ import { industryClasses } from "@/lib/data/school-record";
 import { industryLogos } from "@/lib/media";
 
 /**
- * SECTION 3 — INDUSTRY PARTNERS, "Strip bukti". docs/ART_DIRECTION.md §3.
+ * SECTION — KELAS INDUSTRI. Band navy full-bleed.
  *
- * Band gelap full-bleed. Bukti disajikan di atas bidang gelap sebagaimana
- * piagam atau plakat.
- *
- * Perubahan faktual paling penting di section ini: data kita punya DUA jenis
- * hubungan industri yang berbeda, dan versi sebelumnya mencampurnya jadi satu
- * grid logo.
+ * Data sekolah punya DUA jenis hubungan industri yang berbeda, dan keduanya
+ * tidak boleh dicampur jadi satu grid logo:
  *
  *   1. KELAS INDUSTRI (school-record.ts, snapshot 2026-02-02) — kemitraan
- *      KURIKULUM, terikat jurusan tertentu, berlaku sekarang. Ini klaim
- *      terkuat yang dimiliki sekolah. → baris logo.
+ *      KURIKULUM, terikat jurusan tertentu, berlaku sekarang. Klaim terkuat
+ *      yang dimiliki sekolah.
  *   2. CATATAN INDUSTRI (industry.ts, arsip berita 2016–2023) — peristiwa
- *      rekrutmen/PKL/kuliah tamu, HISTORIS. → tabel berkolom tahun.
+ *      rekrutmen/PKL/kuliah tamu, HISTORIS, status kini belum dikonfirmasi.
  *
- * Memisahkannya adalah tuntutan kejujuran data, dan kebetulan menghasilkan
- * komposisi yang lebih baik: satu section, dua register, dua arah baca
- * (horizontal lalu vertikal).
+ * Pemisahan itu tuntutan kejujuran data, bukan pilihan estetis.
  *
- * Tiap logo diberi caption jurusan yang terikat. Logo tanpa keterangan adalah
- * dekorasi; logo dengan keterangan adalah bukti.
+ * Perombakan 30 Jul 2026 (klien: "bagian biru … layout maupun bentuk tabel
+ * list kurang enak dipandang"). Versi sebelumnya menaruh logo sebagai baris
+ * mengambang ber-caption mungil, lalu `<table>` telanjang bergaris rambut di
+ * atas navy — warisan sistem editorial lama, dan memang keras dilihat: garis
+ * tipis di atas bidang gelap jadi berkedip, sementara logo tanpa wadah
+ * tampak melayang tak beraturan karena tinggi optisnya berbeda-beda.
  *
- * Redesign beranda (30 Jul 2026): dipindah dari token `band-dark`/`gold-*`
- * (sistem lama, masih dipakai halaman lain) ke `band-navy`/`champagne`/
- * `bronze` (palet baru beranda). Isinya TIDAK berubah — masih dua register
- * yang sama (kelas industri berjalan vs catatan historis). "HPI Agro" kini
- * punya lambang resmi (bundel desain 30 Jul 2026), jadi baris logo kelas
- * industri lengkap tujuh dari tujuh mitra.
+ * Sekarang keduanya memakai idiom kartu yang sama dengan section Prestasi
+ * (achievements.tsx): kartu `bg-navy-700` ber-radius, dipisah celah 1px lewat
+ * `gap-px` di atas `bg-white/14` — pemisah tetap terbaca tanpa satu pun
+ * garis rambut. Logo dapat wadah bertinggi tetap sehingga sejajar rapi
+ * meski rasio berkasnya beragam.
+ *
+ * Isi TIDAK berubah — masih dua register yang sama, dari sumber yang sama.
  */
 export function IndustryPartnersSection() {
   // Gabungkan daftar kelas industri dengan berkas logo yang tersedia.
@@ -43,7 +42,7 @@ export function IndustryPartnersSection() {
 
   return (
     <section
-      className="band-navy pad-tight pb-16 md:pb-24"
+      className="band-navy py-16 md:py-24"
       data-surface="dark"
       aria-labelledby="industri-title"
     >
@@ -51,86 +50,91 @@ export function IndustryPartnersSection() {
         <p className="eyebrow-hp text-champagne">Kelas industri</p>
         <h2
           id="industri-title"
-          className="font-display mt-4 max-w-2xl text-[24px] leading-[1.2] font-medium text-white md:text-[32px]"
+          className="font-display mt-3.5 max-w-2xl text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-white md:text-[36px]"
         >
           Kurikulum yang disusun bersama industri, di dalam sekolah.
         </h2>
 
-        {/* Baris logo. Disejajarkan pada cap height optis lewat
-            `opticalHeight` per berkas (lib/media.ts), bukan pada bounding box.
-            Monokrom putih, bukan grayscale — grayscale adalah desaturasi
-            setengah jalan, tampilan logo-wall murahan yang dilarang §2.6.
-            Lambang yang punya `monoSrc` memakai berkas reversed-nya sendiri;
-            selebihnya cukup `brightness(0) invert(1)`. Alasan lengkap ada di
-            komentar `monoSrc` pada lib/media.ts. */}
-        <ul className="mt-12 flex flex-wrap items-end gap-x-14 gap-y-12 md:mt-16 md:gap-x-20">
+        {/* Kartu logo. DUA batas sekaligus — `max-h-12` DAN `max-w-[140px]` —
+            bukan tinggi optis saja. Alasannya: rasio berkas di sini terentang
+            dari 2,3 (emblem United Tractors) sampai 6,5 (wordmark Panasonic).
+            Menyamakan tinggi saja membuat wordmark melebar sampai 140-an px
+            sementara emblem berhenti di 80-an, dan di dalam kartu terpisah —
+            beda dengan baris rapat versi lama — ketimpangan lebar itulah yang
+            terbaca sebagai "logo yang satu jauh lebih besar". Dengan dua batas,
+            wordmark mentok lebarnya (tinggi ±22px) dan emblem mentok tingginya
+            (lebar ±110px), sehingga bobot optisnya setara.
+            Ukuran intrinsik dikirim 3× lipat supaya Next menyiapkan berkas
+            yang cukup tajam saat lambang bertinggi rendah diperbesar sampai
+            batas 48px — tanpa itu, emblem kecil tampak buram.
+            Monokrom putih, bukan grayscale: grayscale adalah desaturasi
+            setengah jalan yang berakhir seperti logo-wall murahan. Lambang
+            ber-`monoSrc` memakai berkas reversed-nya sendiri; sisanya cukup
+            `brightness(0) invert(1)`. */}
+        <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {partners.map((p) => (
-            <li key={p.partner} className="max-w-45">
-              {p.logo ? (
-                <Image
-                  src={p.logo.monoSrc ?? p.logo.src}
-                  alt={p.partner}
-                  height={p.logo.opticalHeight}
-                  width={Math.round(p.logo.opticalHeight * p.logo.ratio)}
-                  className={p.logo.monoSrc ? undefined : "brightness-0 invert"}
-                />
-              ) : (
-                // TODO(aset): lambang resmi belum ada untuk mitra ini.
-                // Wordmark tipografis lebih jujur daripada logo tebakan.
-                <span className="block font-mono text-base font-medium tracking-tight text-white">
-                  {p.partner}
-                </span>
-              )}
-              <p className="photo-caption mt-4 text-white/55">
+            <li
+              key={p.partner}
+              className="flex flex-col justify-between gap-6 rounded-2xl bg-navy-700 px-6 py-7"
+            >
+              <span className="flex h-12 items-center">
+                {p.logo ? (
+                  <Image
+                    src={p.logo.monoSrc ?? p.logo.src}
+                    alt={p.partner}
+                    height={p.logo.opticalHeight * 3}
+                    width={Math.round(p.logo.opticalHeight * 3 * p.logo.ratio)}
+                    className={
+                      p.logo.monoSrc
+                        ? "h-auto max-h-12 w-auto max-w-[140px] object-contain"
+                        : "h-auto max-h-12 w-auto max-w-[140px] object-contain brightness-0 invert"
+                    }
+                  />
+                ) : (
+                  // TODO(aset): lambang resmi belum ada untuk mitra ini.
+                  // Wordmark tipografis lebih jujur daripada logo tebakan.
+                  <span className="text-[17px] font-bold text-white">
+                    {p.partner}
+                  </span>
+                )}
+              </span>
+              <span className="text-[13.5px] leading-relaxed text-white/60">
                 {p.majors.length > 0 ? p.majors.join(" · ") : "Lintas jurusan"}
-              </p>
+              </span>
             </li>
           ))}
         </ul>
 
-        {/* Register kedua: historis, bertahun, jelas dibedakan dari baris di
-            atasnya oleh rule dan oleh arah baca yang berubah jadi vertikal. */}
-        <div className="mt-16 border-t border-white/15 pt-10 md:mt-24">
+        {/* Register kedua: historis, bertahun, dibedakan dari kartu di atasnya
+            oleh jarak dan oleh penegasan tertulis bahwa ini riwayat. */}
+        <div className="mt-14 md:mt-20">
           <p className="eyebrow-hp text-white/60">Catatan industri 2016–2023</p>
-          <p className="body-sm measure mt-4 text-white/60">
+          <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-white/60">
             Riwayat, bukan daftar mitra aktif. Nama di bawah dikutip dari
             pemberitaan resmi sekolah pada tahun yang tercantum; status kerja
             sama saat ini sedang dikonfirmasi ulang.
           </p>
 
-          <table className="mt-8 w-full text-left">
-            <caption className="sr-only">
-              Riwayat kerja sama industri SMK Mutu, 2016–2023
-            </caption>
-            <thead>
-              <tr className="border-b border-white/15">
-                <th scope="col" className="eyebrow-hp py-3 pr-6 text-[11px] text-white/60">
-                  Tahun
-                </th>
-                <th scope="col" className="eyebrow-hp py-3 pr-6 text-[11px] text-white/60">
-                  Perusahaan
-                </th>
-                <th scope="col" className="eyebrow-hp py-3 text-[11px] text-white/60">
-                  Bentuk
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {industryMentions.map((m) => (
-                <tr key={m.company} className="border-b border-white/10">
-                  <td className="num-tabular py-4 pr-6 align-top text-sm whitespace-nowrap text-champagne">
-                    {m.year}
-                  </td>
-                  <td className="py-4 pr-6 align-top text-sm text-white">
+          <ul className="mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/14">
+            {industryMentions.map((m) => (
+              <li
+                key={m.company}
+                className="grid grid-cols-[3.2rem_1fr] items-center gap-4.5 bg-navy-700 px-5.5 py-5"
+              >
+                <span className="font-display text-[22px] font-bold text-champagne">
+                  {m.year}
+                </span>
+                <span>
+                  <span className="block text-[15.5px] leading-snug font-bold text-white">
                     {m.company}
-                  </td>
-                  <td className="py-4 align-top text-sm text-white/60">
+                  </span>
+                  <span className="mt-1 block text-[13px] text-white/60">
                     {m.relationship}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

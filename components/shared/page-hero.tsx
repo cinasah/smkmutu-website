@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/shared/breadcrumbs";
 import type { Photo } from "@/lib/media";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,12 @@ interface PageHeroProps {
    * asli yang relevan memakai gradien navy polos, bukan foto pinjaman.
    */
   image?: Photo;
+  /**
+   * Tombol/tautan di dalam band navy, di bawah deskripsi. Hanya SPMB yang
+   * memakainya (SPMB.dc.html menaruh dua pil di dalam pembukanya); prop ini
+   * aditif sehingga 17 pemakai lain tidak perlu disentuh.
+   */
+  actions?: ReactNode;
 }
 
 export function PageHero({
@@ -45,6 +52,7 @@ export function PageHero({
   meta,
   variant = "record",
   image,
+  actions,
 }: PageHeroProps) {
   const isStatement = variant === "statement";
   const isEditorial = variant === "editorial";
@@ -107,6 +115,8 @@ export function PageHero({
             {description}
           </p>
         )}
+
+        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
 
         {showMeta && (
           <dl className="mt-7 flex flex-wrap gap-2.5">

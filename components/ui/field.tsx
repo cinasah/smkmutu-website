@@ -9,8 +9,16 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
+/* Sistem navy/gold: radius 10px, teks 15px navy — resep input di
+   SPMB.dc.html (`border-radius:10px; padding:13px 14px; font-size:15px`).
+   Warna garisnya TIDAK diambil dari desain: #D6DCEC hanya 1,3:1 di atas
+   putih dan gagal aturan kontras non-teks 3:1 (WCAG 1.4.11) untuk batas
+   kontrol interaktif. `slate-blue/70` = 3,54:1 — bentuk desain dengan
+   kontras yang lolos. (Catatan lama di sini mengklaim `primary-200`
+   memenuhi 3:1; #CBDAF1 sebenarnya hanya ~1,4:1, jadi klaim itu keliru dan
+   tidak dibawa serta.) */
 const baseField =
-  "w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-blue/60 transition-colors duration-200 hover:border-primary-300 focus:border-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-100 aria-invalid:border-red-400 aria-invalid:ring-red-50";
+  "w-full rounded-[10px] border border-slate-blue/70 bg-white px-3.5 py-3.5 text-[15px] text-navy-900 placeholder:text-slate-blue/60 transition-colors duration-200 hover:border-navy-800 focus:border-navy-900 focus:outline-none focus:ring-4 focus:ring-navy-900/10 aria-invalid:border-danger aria-invalid:ring-danger/10";
 
 interface WrapperProps {
   label: string;
@@ -27,17 +35,20 @@ function FieldWrapper({
 }: WrapperProps & { id: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold text-ink">
+      <label
+        htmlFor={id}
+        className="block text-[13.5px] font-bold text-slate-blue"
+      >
         {label}
         {required && (
-          <span className="ml-0.5 text-red-500" aria-hidden="true">
+          <span className="ml-0.5 text-danger" aria-hidden="true">
             *
           </span>
         )}
       </label>
       {children}
       {error && (
-        <p role="alert" className="text-xs font-medium text-red-500">
+        <p role="alert" className="text-xs font-medium text-danger">
           {error}
         </p>
       )}

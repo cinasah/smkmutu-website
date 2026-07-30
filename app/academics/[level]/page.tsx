@@ -55,7 +55,7 @@ export default async function LevelPage({
       />
 
       {/* Highlights */}
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2">
           <Reveal variant="right">
             <div className="relative">
@@ -67,13 +67,13 @@ export default async function LevelPage({
               />
               <div
                 aria-hidden="true"
-                className="absolute -bottom-5 -left-5 -z-10 size-44 bg-gold-400"
+                className="absolute -bottom-5 -left-5 -z-10 size-44 bg-champagne"
               />
             </div>
           </Reveal>
           <div>
             <Reveal>
-              <p className="eyebrow text-gold-700">Keunggulan {level.short}</p>
+              <p className="eyebrow text-bronze">Keunggulan {level.short}</p>
               <h2 className="heading-2 mt-4 text-ink">
                 Apa yang Membuat Jalur Ini Istimewa
               </h2>
@@ -82,8 +82,8 @@ export default async function LevelPage({
               {level.highlights.map((h) => {
                 return (
                   <StaggerItem key={h.title}>
-                    <article className="h-full border border-line bg-white p-5 transition-all duration-300 hover:border-primary-200">
-                      <span className="grid size-11 place-items-center bg-primary-100 text-primary-800">
+                    <article className="h-full rounded-2xl border border-line bg-white p-5 transition-all duration-300 hover:border-navy-900/20">
+                      <span className="grid size-11 place-items-center bg-mist text-navy-800">
                       </span>
                       <h3 className="mt-4 text-[15px] font-bold text-ink">
                         {h.title}
@@ -101,7 +101,7 @@ export default async function LevelPage({
       </section>
 
       {/* Curriculum list */}
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Kurikulum"
@@ -111,8 +111,8 @@ export default async function LevelPage({
           <Stagger className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
             {level.curriculum.map((c, i) => (
               <StaggerItem key={c}>
-                <div className="flex h-full gap-4 border border-line bg-white p-6">
-                  <span className="grid size-9 shrink-0 place-items-center bg-primary-800 text-sm font-semibold text-gold-400">
+                <div className="flex h-full gap-4 rounded-2xl border border-line bg-white p-6">
+                  <span className="grid size-9 shrink-0 place-items-center bg-navy-800 text-sm font-semibold text-champagne">
                     {i + 1}
                   </span>
                   <p className="pt-1 text-sm font-semibold leading-relaxed text-ink">
@@ -126,7 +126,7 @@ export default async function LevelPage({
       </section>
 
       {/* Other levels */}
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Jalur Lainnya"

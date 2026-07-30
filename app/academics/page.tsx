@@ -41,7 +41,7 @@ export default function AcademicsPage() {
         crumbs={[{ label: "Akademik", href: "/academics" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Misi"
@@ -52,7 +52,7 @@ export default function AcademicsPage() {
             {mission.map((item, index) => (
               <StaggerItem key={item}>
                 <div className="flex gap-4 bg-mist p-5 text-sm font-medium text-ink">
-                  <span className="grid size-7 shrink-0 place-items-center bg-primary-800 text-xs font-semibold text-gold-400">
+                  <span className="grid size-7 shrink-0 place-items-center bg-navy-800 text-xs font-semibold text-champagne">
                     {index + 1}
                   </span>
                   {item}
@@ -63,7 +63,7 @@ export default function AcademicsPage() {
         </div>
       </section>
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Tujuan"
@@ -81,7 +81,7 @@ export default function AcademicsPage() {
         </div>
       </section>
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Penerapan"
@@ -89,7 +89,7 @@ export default function AcademicsPage() {
           />
           <Stagger className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
             <StaggerItem>
-              <article className="h-full border border-line bg-white p-7">
+              <article className="h-full rounded-2xl border border-line bg-white p-7">
                 <h3 className="font-bold text-ink">Konsentrasi Keahlian</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-blue">
                   {majors.length} jurusan kejuruan, dari Teknik Alat Berat sampai
@@ -103,7 +103,7 @@ export default function AcademicsPage() {
             </StaggerItem>
             {levels.map((level) => (
               <StaggerItem key={level.slug}>
-                <article className="h-full border border-line bg-white p-7">
+                <article className="h-full rounded-2xl border border-line bg-white p-7">
                   <h3 className="font-bold text-ink">{level.name}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-blue">
                     {level.tagline}
@@ -126,7 +126,7 @@ export default function AcademicsPage() {
               Kelas yang dirancang bersama industri?{" "}
               <Link
                 href="/academics/programs"
-                className="font-bold text-primary-800 underline-offset-4 hover:underline"
+                className="font-bold text-navy-800 underline-offset-4 hover:underline"
               >
                 Lihat Kelas Industri →
               </Link>

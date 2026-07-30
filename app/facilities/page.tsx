@@ -53,7 +53,7 @@ export default function FacilitiesPage() {
       />
 
       {campusChapters.map(({ campus, inventory, anchor }, chapterIndex) => (
-        <section key={campus.name} id={anchor} className="pad-normal">
+        <section key={campus.name} id={anchor} className="py-16 md:py-22">
           <div className="container-site">
             {/* Tiap bab kampus dibuka fotonya sendiri, dipotong 21:9.
                 Kampus I belum punya foto resmi di arsip sekolah, jadi ia
@@ -74,7 +74,7 @@ export default function FacilitiesPage() {
                 : `${inventory.building}, ${campus.name}`}
             </p>
 
-            <div className="rail-grid mt-10 border-t-3 border-gold-400 pt-8">
+            <div className="rail-grid mt-10 border-t-3 border-champagne pt-8">
               <div>
                 <p className="index-num">
                   {String(chapterIndex + 1).padStart(2, "0")}
@@ -113,7 +113,7 @@ export default function FacilitiesPage() {
       ))}
 
       {/* Perpustakaan — bab ketiga, kerapatan lebih tinggi. */}
-      <section id="perpustakaan" className="pad-tight">
+      <section id="perpustakaan" className="py-12 md:py-16">
         <div className="container-site">
           <SectionHeading
             eyebrow="Perpustakaan"

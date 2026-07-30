@@ -42,7 +42,7 @@ export default function StudentLifePage() {
         crumbs={[{ label: "Kehidupan Siswa", href: "/student-life" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Ekstrakurikuler"
@@ -52,7 +52,7 @@ export default function StudentLifePage() {
           <div className="mt-14 space-y-12">
             {extracurriculars.map((group) => (
               <Reveal key={group.group}>
-                <h2 className="text-xs font-semibold tracking-widest text-gold-700 uppercase">
+                <h2 className="text-xs font-semibold tracking-widest text-bronze uppercase">
                   {group.group}
                 </h2>
                 <Stagger className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -70,7 +70,7 @@ export default function StudentLifePage() {
         </div>
       </section>
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Ritme Harian"
@@ -82,7 +82,7 @@ export default function StudentLifePage() {
                 return (
                   <StaggerItem key={slot.time}>
                     <div className="flex items-center gap-5 py-4">
-                      <span className="font-mono text-sm font-bold text-primary-800 tabular-nums">
+                      <span className="font-mono text-sm font-bold text-navy-800 tabular-nums">
                         {slot.time}
                       </span>
                       <span className="text-sm font-medium text-ink">{slot.activity}</span>
@@ -94,7 +94,7 @@ export default function StudentLifePage() {
           ) : (
             <Reveal className="mx-auto mt-12 flex max-w-2xl items-start gap-3 border border-gold-200 bg-gold-50 p-5 text-sm text-gold-900">
               <AlertTriangle
-                className="mt-0.5 size-5 shrink-0 text-gold-700"
+                className="mt-0.5 size-5 shrink-0 text-bronze"
                 aria-hidden="true"
               />
               <p>

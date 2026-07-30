@@ -51,7 +51,7 @@ export default async function JurusanDetailPage({ params }: PageProps) {
 
       <section className="container-site pt-10">
         <div className="flex items-center gap-4">
-          <span className="grid size-14 shrink-0 place-items-center bg-primary-800 text-white">
+          <span className="grid size-14 shrink-0 place-items-center bg-navy-800 text-white">
             { }
           </span>
           <h2 className="heading-3 text-ink">{major.name}</h2>
@@ -61,7 +61,7 @@ export default async function JurusanDetailPage({ params }: PageProps) {
       {isPending && (
         <section className="container-site pt-8">
           <Reveal className="flex items-start gap-3 border border-gold-200 bg-gold-50 p-5 text-sm text-gold-900">
-            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-bronze" aria-hidden="true" />
             <p>
               <strong>Sedang dikonfirmasi:</strong>{" "}
               {major.detail.verification.status === "pending"
@@ -80,9 +80,9 @@ export default async function JurusanDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
-          <Reveal className="border border-line bg-white p-8 text-center sm:p-12">
+          <Reveal className="rounded-2xl border border-line bg-white p-8 text-center sm:p-12">
             <p className="body-lg text-slate-blue">
               Ingin tahu detail jurusan {major.name} secara langsung? Tim SPMB
               kami siap menjawab lewat WhatsApp.

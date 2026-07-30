@@ -22,7 +22,7 @@ export default function GalleryPage() {
         crumbs={[{ label: "Galeri", href: "/gallery" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <Reveal>
             <GalleryGrid />

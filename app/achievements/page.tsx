@@ -51,9 +51,9 @@ export default function AchievementsPage() {
       />
 
       {/* Garis waktu: tahun sebagai tulang punggung. */}
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
-          <ol className="border-t-3 border-gold-400">
+          <ol className="border-t-3 border-champagne">
             {byYearDesc.map((a) => {
               const isInternational = a.scope === "Internasional";
               return (
@@ -61,13 +61,13 @@ export default function AchievementsPage() {
                   <Reveal>
                     <article className="rail-grid border-b border-line py-8">
                       <div className="flex items-baseline gap-4 lg:block">
-                        <span className="font-mono text-4xl font-bold tracking-tight text-primary-800 tabular-nums xl:text-5xl">
+                        <span className="font-mono text-4xl font-bold tracking-tight text-navy-800 tabular-nums xl:text-5xl">
                           {a.year}
                         </span>
                         <span
                           className={
                             isInternational
-                              ? "rail-meta mt-2 block font-bold tracking-widest text-gold-700 uppercase"
+                              ? "rail-meta mt-2 block font-bold tracking-widest text-bronze uppercase"
                               : "rail-meta mt-2 block tracking-widest uppercase"
                           }
                         >
@@ -99,7 +99,7 @@ export default function AchievementsPage() {
       </section>
 
       {/* Showcase — slot dokumentasi, proporsi final. */}
-      <section className="pad-tight">
+      <section className="py-12 md:py-16">
         <div className="container-site">
           <Reveal className="rail-grid items-start border-t border-line pt-8">
             <p className="rail-meta tracking-widest text-slate-blue/70 uppercase">

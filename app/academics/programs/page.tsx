@@ -29,7 +29,7 @@ export default function ProgramsPage() {
 
       <section className="container-site pt-10">
         <Reveal className="flex items-start gap-3 border border-gold-200 bg-gold-50 p-5 text-sm text-gold-900">
-          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden="true" />
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-bronze" aria-hidden="true" />
           <p>
             <strong>Deskripsi kemitraan belum tersedia.</strong> Nama mitra dan
             jurusan yang ditautkan di bawah berasal dari menu resmi sekolah,
@@ -41,7 +41,7 @@ export default function ProgramsPage() {
         </Reveal>
       </section>
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow={`${industryClasses.length} Kelas`}

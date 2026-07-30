@@ -25,7 +25,7 @@ export default function NewsPage() {
         crumbs={[{ label: "Berita", href: "/news" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           {featured ? (
             <>
@@ -42,7 +42,7 @@ export default function NewsPage() {
             </>
           ) : (
             <Reveal className="mx-auto flex max-w-md flex-col items-center gap-4 border border-dashed border-line bg-mist py-16 text-center">
-              <span className="grid size-14 place-items-center bg-primary-100 text-primary-800">
+              <span className="grid size-14 place-items-center bg-mist text-navy-800">
                 <Newspaper className="size-6" aria-hidden="true" />
               </span>
               <p className="font-bold text-ink">Belum ada berita terverifikasi</p>

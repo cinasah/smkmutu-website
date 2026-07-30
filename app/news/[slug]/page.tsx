@@ -4,7 +4,7 @@ import { CalendarDays, ChevronLeft } from "lucide-react";
 import { NewsCard } from "@/components/shared/cards";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageHero } from "@/components/shared/page-hero";
-import { PlaceholderImage } from "@/components/shared/placeholder-image";
+import { MediaFrame } from "@/components/shared/media-frame";
 import { Reveal } from "@/components/shared/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,7 +58,7 @@ export default async function NewsDetailPage({
         ]}
       />
 
-      <article className="pad-normal">
+      <article className="py-16 md:py-22">
         <div className="container-site">
           <div className="mx-auto max-w-3xl">
             <Reveal>
@@ -70,15 +70,20 @@ export default async function NewsDetailPage({
                   dateTime={post.date}
                   className="inline-flex items-center gap-2 text-sm font-medium text-slate-blue"
                 >
-                  <CalendarDays className="size-4 text-primary-800" aria-hidden="true" />
+                  <CalendarDays className="size-4 text-navy-800" aria-hidden="true" />
                   {formatDate(post.date)}
                 </time>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="mt-8 aspect-video overflow-hidden">
-                <PlaceholderImage spec={post.image} />
+              {/* `PlaceholderImage` dilarang CLAUDE.md §1.4 (utang teknis yang
+                  harus dihapus); `MediaFrame` adalah penggantinya dan sudah
+                  ber-radius mengikuti sistem navy/gold. Jalur ini praktis
+                  belum pernah dirender — `news` masih array kosong — jadi
+                  caption-nya sengaja menyebut foto artikel yang ditunggu. */}
+              <div className="mt-8">
+                <MediaFrame ratio="wide" caption={post.image.alt} />
               </div>
             </Reveal>
 

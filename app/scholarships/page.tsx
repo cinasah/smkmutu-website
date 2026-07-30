@@ -38,7 +38,7 @@ export default function ScholarshipsPage() {
         crumbs={[{ label: "Beasiswa", href: "/scholarships" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           {scholarships.length > 0 ? (
             <>
@@ -50,9 +50,9 @@ export default function ScholarshipsPage() {
                 {scholarships.map((s) => {
                   return (
                     <StaggerItem key={s.title}>
-                      <article className="group h-full border border-line bg-white p-8 transition-colors duration-150 ease-out hover:border-gold-300">
+                      <article className="group h-full rounded-2xl border border-line bg-white p-8 transition-colors duration-150 ease-out hover:border-bronze/40">
                         <div className="flex flex-wrap items-start justify-between gap-4">
-                          <span className="grid size-14 place-items-center bg-primary-800 text-white transition-transform duration-300 group-hover:-rotate-6">
+                          <span className="grid size-14 place-items-center bg-navy-800 text-white transition-transform duration-300 group-hover:-rotate-6">
                           </span>
                           <Badge variant="gold" size="md">
                             {s.coverage}
@@ -69,7 +69,7 @@ export default function ScholarshipsPage() {
                           {s.criteria.map((c) => (
                             <li key={c} className="flex gap-2.5 text-sm text-slate-blue">
                               <CheckCircle
-                                className="mt-0.5 size-4 shrink-0 text-gold-700"
+                                className="mt-0.5 size-4 shrink-0 text-bronze"
                                 aria-hidden="true"
                               />
                               {c}
@@ -85,7 +85,7 @@ export default function ScholarshipsPage() {
           ) : (
             <Reveal className="mx-auto flex max-w-2xl items-start gap-3 border border-gold-200 bg-gold-50 p-6 text-sm text-gold-900">
               <AlertTriangle
-                className="mt-0.5 size-5 shrink-0 text-gold-700"
+                className="mt-0.5 size-5 shrink-0 text-bronze"
                 aria-hidden="true"
               />
               <div>

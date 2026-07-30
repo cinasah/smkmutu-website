@@ -110,7 +110,7 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd()} />
         <a
           href="#konten-utama"
-          className="sr-only z-100 rounded-full bg-primary-800 px-6 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="sr-only z-100 rounded-full bg-navy-800 px-6 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Lewati ke konten utama
         </a>

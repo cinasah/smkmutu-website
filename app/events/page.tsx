@@ -24,7 +24,7 @@ export default function EventsPage() {
         crumbs={[{ label: "Agenda", href: "/events" }]}
       />
 
-      <section className="pad-normal">
+      <section className="py-16 md:py-22">
         <div className="container-site">
           <SectionHeading
             eyebrow="Mendatang"
@@ -40,7 +40,7 @@ export default function EventsPage() {
             </Stagger>
           ) : (
             <Reveal className="mx-auto mt-14 flex max-w-md flex-col items-center gap-3 border border-dashed border-line bg-mist py-14 text-center">
-              <span className="grid size-12 place-items-center bg-primary-100 text-primary-800">
+              <span className="grid size-12 place-items-center bg-mist text-navy-800">
                 <CalendarDays className="size-5" aria-hidden="true" />
               </span>
               <p className="font-bold text-ink">Belum ada agenda terjadwal</p>

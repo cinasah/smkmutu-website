@@ -1,21 +1,13 @@
 import Image from "next/image";
-import { industryMentions } from "@/lib/data/industry";
 import { industryClasses } from "@/lib/data/school-record";
-import { industryLogos } from "@/lib/media";
+import { industryLogos, photos } from "@/lib/media";
 
 /**
  * SECTION — KELAS INDUSTRI. Band navy full-bleed.
  *
- * Data sekolah punya DUA jenis hubungan industri yang berbeda, dan keduanya
- * tidak boleh dicampur jadi satu grid logo:
- *
- *   1. KELAS INDUSTRI (school-record.ts, snapshot 2026-02-02) — kemitraan
- *      KURIKULUM, terikat jurusan tertentu, berlaku sekarang. Klaim terkuat
- *      yang dimiliki sekolah.
- *   2. CATATAN INDUSTRI (industry.ts, arsip berita 2016–2023) — peristiwa
- *      rekrutmen/PKL/kuliah tamu, HISTORIS, status kini belum dikonfirmasi.
- *
- * Pemisahan itu tuntutan kejujuran data, bukan pilihan estetis.
+ * KELAS INDUSTRI (school-record.ts, snapshot 2026-02-02) — kemitraan
+ * KURIKULUM, terikat jurusan tertentu, berlaku sekarang. Klaim terkuat
+ * yang dimiliki sekolah soal industri.
  *
  * Perombakan 30 Jul 2026 (klien: "bagian biru … layout maupun bentuk tabel
  * list kurang enak dipandang"). Versi sebelumnya menaruh logo sebagai baris
@@ -24,13 +16,30 @@ import { industryLogos } from "@/lib/media";
  * tipis di atas bidang gelap jadi berkedip, sementara logo tanpa wadah
  * tampak melayang tak beraturan karena tinggi optisnya berbeda-beda.
  *
- * Sekarang keduanya memakai idiom kartu yang sama dengan section Prestasi
+ * Sekarang memakai idiom kartu yang sama dengan section Prestasi
  * (achievements.tsx): kartu `bg-navy-700` ber-radius, dipisah celah 1px lewat
  * `gap-px` di atas `bg-white/14` — pemisah tetap terbaca tanpa satu pun
  * garis rambut. Logo dapat wadah bertinggi tetap sehingga sejajar rapi
  * meski rasio berkasnya beragam.
  *
- * Isi TIDAK berubah — masih dua register yang sama, dari sumber yang sama.
+ * 31 Jul 2026 (klien: "untuk catatan industri hapus saja" + "terlalu banyak
+ * elemen card"): register kedua — "Catatan Industri 2016–2023"
+ * (`industryMentions`, arsip berita historis: rekrutmen/PKL/kuliah tamu,
+ * status kini belum dikonfirmasi) — DIHAPUS dari section ini. Datanya sendiri
+ * (`lib/data/industry.ts`) tidak dihapus — masih sourced dan masih dipakai di
+ * `/layanan` — cuma berhenti dirender berulang sebagai daftar kartu bertahun
+ * di beranda. Section ini sekarang murni kemitraan kelas industri yang
+ * berjalan sekarang, satu register, bukan dua.
+ *
+ * Band photo (30 Jul 2026): `band-navy` (warna solid) diganti foto
+ * `background-attachment: fixed` — treatment yang sama dengan cta-photo.tsx,
+ * dipindah ke sini dari percobaan sebelumnya di stats.tsx atas permintaan
+ * klien. `photos.practiceTab` (siswa Teknik Alat Berat) dipakai karena
+ * temanya cocok langsung dengan "kelas industri", dan rasio panoramanya
+ * (2.34:1) pas untuk band lebar penuh. Layer foto adalah div `aria-hidden`
+ * terpisah, BUKAN pembungkus konten asli — meletakkan `role="img"` pada div
+ * yang juga berisi heading/kartu/link akan menyembunyikan elemen interaktif
+ * itu dari assistive tech (lihat catatan yang sama di cta-photo.tsx).
  */
 export function IndustryPartnersSection() {
   // Gabungkan daftar kelas industri dengan berkas logo yang tersedia.
@@ -42,11 +51,17 @@ export function IndustryPartnersSection() {
 
   return (
     <section
-      className="band-navy py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-24"
       data-surface="dark"
       aria-labelledby="industri-title"
     >
-      <div className="reveal container-hp">
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${photos.practiceTab.src})` }}
+        className="absolute inset-0 bg-fixed bg-cover bg-center"
+      />
+      <div className="absolute inset-0 bg-navy-900/88" />
+      <div className="reveal container-hp relative">
         <p className="eyebrow-hp text-champagne">Kelas industri</p>
         <h2
           id="industri-title"
@@ -104,38 +119,6 @@ export function IndustryPartnersSection() {
             </li>
           ))}
         </ul>
-
-        {/* Register kedua: historis, bertahun, dibedakan dari kartu di atasnya
-            oleh jarak dan oleh penegasan tertulis bahwa ini riwayat. */}
-        <div className="mt-14 md:mt-20">
-          <p className="eyebrow-hp text-white/60">Catatan industri 2016–2023</p>
-          <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-white/60">
-            Riwayat, bukan daftar mitra aktif. Nama di bawah dikutip dari
-            pemberitaan resmi sekolah pada tahun yang tercantum; status kerja
-            sama saat ini sedang dikonfirmasi ulang.
-          </p>
-
-          <ul className="mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/14">
-            {industryMentions.map((m) => (
-              <li
-                key={m.company}
-                className="grid grid-cols-[3.2rem_1fr] items-center gap-4.5 bg-navy-700 px-5.5 py-5"
-              >
-                <span className="font-display text-[22px] font-bold text-champagne">
-                  {m.year}
-                </span>
-                <span>
-                  <span className="block text-[15.5px] leading-snug font-bold text-white">
-                    {m.company}
-                  </span>
-                  <span className="mt-1 block text-[13px] text-white/60">
-                    {m.relationship}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

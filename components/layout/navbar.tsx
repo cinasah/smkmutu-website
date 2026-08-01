@@ -56,6 +56,13 @@ import { cn } from "@/lib/utils";
  *   sebelumnya dan dipertahankan apa adanya, berlaku di semua halaman
  *   (bukan cuma beranda, karena halaman lain tidak punya hero gelap untuk
  *   ditembus transparansinya).
+ *
+ * Perbaikan klik (31 Jul 2026): keempat item bermega-menu dulu dirender
+ * sebagai `<button>` murni — men-toggle panel tapi tidak pernah menaut ke
+ * halaman apa pun, jadi klik pada labelnya sendiri tidak melakukan apa-apa.
+ * `lib/data/navigation.ts` sekarang menyertakan `href` untuk keempatnya
+ * (halaman ringkasan masing-masing kategori), dan elemen di sini jadi
+ * `<Link>` sungguhan yang tetap membuka panel lewat hover/fokus.
  */
 export function Navbar() {
   const scrolled = useScrolled(24);
@@ -158,20 +165,34 @@ export function Navbar() {
               return (
                 <li key={item.label}>
                   {item.columns ? (
-                    <button
-                      type="button"
+                    // Item ini punya HALAMAN SENDIRI (item.href) sekaligus
+                    // mega-menu — dulu ini cuma <button> yang men-toggle
+                    // panel dan tidak pernah menaut ke mana pun, jadi klik
+                    // pada label "Tentang"/"Program"/"Layanan"/"Prestasi"
+                    // tidak melakukan apa-apa (keluhan klien 31 Jul 2026:
+                    // "menu navigasi harusnya bisa diklik"). Sekarang <Link>
+                    // sungguhan: klik menavigasi ke halaman ringkasannya,
+                    // hover/fokus tetap membuka panel kolomnya seperti
+                    // sebelumnya (onFocus ditambah supaya pengguna keyboard
+                    // yang men-Tab, bukan hanya yang mengarahkan mouse,
+                    // juga bisa membuka panel sebelum menekan Enter).
+                    <Link
+                      href={item.href!}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                       aria-controls={panelId}
-                      onClick={() => setOpenMenu(isOpen ? null : i)}
                       onMouseEnter={() => {
+                        setOpenMenu(i);
+                        setSearchOpen(false);
+                      }}
+                      onFocus={() => {
                         setOpenMenu(i);
                         setSearchOpen(false);
                       }}
                       className={itemClasses}
                     >
                       {item.label}
-                    </button>
+                    </Link>
                   ) : (
                     <Link
                       href={item.href!}

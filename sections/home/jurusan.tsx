@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { MediaFrame } from "@/components/shared/media-frame";
+import { JurusanCard } from "@/sections/home/jurusan-card";
 import { majors } from "@/lib/data/majors";
-import { photos } from "@/lib/media";
+import { photos, videos } from "@/lib/media";
 
 /**
  * SECTION 5 — JURUSAN. Rebuilt against Home.dc.html's featured-six card
@@ -22,7 +21,20 @@ import { photos } from "@/lib/media";
  * practicum photos in `lib/media.ts`. The other four featured majors use
  * the existing honest "media pending" panel instead of an unrelated stock
  * photo standing in for a workshop that hasn't been photographed yet.
+ *
+ * Hover/press preview (klien 31 Jul 2026, "kartunya membesar lalu memutar
+ * potongan video"): `JurusanCard` (client component) scales the whole card
+ * and, only where a video actually exists for that exact jurusan in
+ * `lib/media.ts videos` (title matched by hand below, not guessed), plays
+ * an ~8s muted loop after a hover-intent delay. Two of six have real
+ * footage — Keperawatan and Farmasi. The other four keep the same
+ * scale/lift motion without a fabricated video standing in for one that
+ * was never filmed.
  */
+const REAL_VIDEOS: Record<string, string> = {
+  "asisten-keperawatan": videos.find((v) => v.title.includes("Keperawatan"))!.id,
+  "farmasi-klinis-dan-komunitas": videos.find((v) => v.title.includes("Farmasi"))!.id,
+};
 const FIELD_LABELS: Record<string, string> = {
   "teknik-kendaraan-ringan": "Teknologi & Rekayasa",
   "teknik-alat-berat": "Teknologi & Rekayasa",
@@ -63,46 +75,17 @@ export function JurusanSection() {
         </div>
 
         <div className="reveal-stagger mt-9 grid gap-5 md:grid-cols-3">
-          {featured.map((m) => {
-            const photo = REAL_PHOTOS[m.slug];
-            return (
-              <Link
-                key={m.slug}
-                href={`/jurusan/${m.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-line bg-white transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 hover:border-navy-900/15 hover:shadow-[0_22px_40px_-16px_rgba(16,26,69,0.26)]"
-              >
-                {photo ? (
-                  <div className="relative aspect-3/2 w-full overflow-hidden">
-                    {/* Foto membesar 1,04 saat kartunya di-hover — cukup untuk
-                        terasa merespons, belum cukup untuk melunakkan detail.
-                        Durasinya (500ms) sengaja jauh lebih lambat daripada
-                        angkatan kartunya (250ms) supaya keduanya tidak
-                        bergerak seirama dan terbaca seperti satu lompatan. */}
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
-                ) : (
-                  <MediaFrame ratio="editorial" caption={`Foto praktik ${m.name} menyusul`} />
-                )}
-                <div className="p-5.5">
-                  <div className="eyebrow-hp text-[11.5px] text-bronze">
-                    {FIELD_LABELS[m.slug]}
-                  </div>
-                  <div className="mt-2 text-[18px] leading-tight font-extrabold text-navy-900 transition-colors duration-200 group-hover:text-bronze">
-                    {m.name}
-                  </div>
-                  <div className="mt-2 text-[13px] font-semibold tracking-wide text-slate-blue">
-                    Kode {m.code}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+          {featured.map((m) => (
+            <JurusanCard
+              key={m.slug}
+              slug={m.slug}
+              name={m.name}
+              code={m.code}
+              fieldLabel={FIELD_LABELS[m.slug]}
+              photo={REAL_PHOTOS[m.slug]}
+              videoId={REAL_VIDEOS[m.slug]}
+            />
+          ))}
         </div>
       </div>
     </section>

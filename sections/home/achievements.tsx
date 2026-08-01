@@ -4,22 +4,27 @@ import { achievements } from "@/lib/data/achievements";
 import { photos } from "@/lib/media";
 
 /**
- * SECTION 7 — PRESTASI. Rebuilt against Home.dc.html's dark band (ruled
- * card list + 2×2 photo grid), swapped from the previous full data table.
+ * SECTION 7 — PRESTASI.
  *
- * Design's own four achievement rows ("Juara Umum Pameran Teknologi SMK
- * se-Indonesia — Kemendikbud RI & Kemenpora RI", "Teladan Nasional Energi
- * Prakarsa — Presiden RI", "SMK Rujukan Nasional", "SMK Model Tingkat
- * Nasional") do NOT appear in `lib/data/achievements.ts`. That file's own
- * header note explains why: eight fabricated achievements were removed and
- * replaced with only what's publicly reported and sourced. Only the IISRO
- * 2013 gold medal overlaps between the two lists — kept, because it's the
- * one entry that's actually real. Everything below comes from the
- * verified file, not the design script.
+ * Redesain 31 Jul 2026 (klien: "hapus tabel tahun-tahun, tidak perlu ada
+ * tahun segini ada ini itu"). Versi sebelumnya mendaftar 5 prestasi satu
+ * per satu dengan badge tahun — persis pola "tabel tahun" yang keberatan.
+ * Diganti dua angka ringkas (total tercatat, jumlah tingkat internasional)
+ * plus SATU capaian tertinggi disebut dalam kalimat, bukan daftar. Rincian
+ * lengkap per tahun tetap ada — di `/achievements`, halaman yang memang
+ * dirancang untuk itu — beranda cuma perlu buktikan klaimnya, bukan
+ * mengulang seluruh isinya.
+ *
+ * Foto dikurangi dari 4 jadi 2 (klien: "semua halaman terlalu banyak
+ * elemen card" — grid foto kecil berbingkai bulat kena hitungan itu juga).
+ * `lksBodyRepair`/`literacyOjk` tetap ada di halaman /achievements, cuma
+ * tidak diulang di teaser beranda ini.
  */
-export function AchievementsSection() {
-  const featured = achievements.slice(0, 5);
+const internationalCount = achievements.filter(
+  (a) => a.scope === "Internasional"
+).length;
 
+export function AchievementsSection() {
   return (
     <section className="band-navy">
       <div className="reveal container-hp grid gap-12 py-16 md:grid-cols-[5fr_7fr] md:items-center md:py-24">
@@ -28,38 +33,40 @@ export function AchievementsSection() {
           <h2 className="font-display mt-3.5 text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-white md:text-[36px]">
             Diakui nasional, menembus internasional
           </h2>
+          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-white/70">
+            Termasuk medali emas International Islamic School Robotic
+            Olympiad (IISRO) oleh tim robotik sekolah.
+          </p>
 
-          <div className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-white/14">
-            {featured.map((a) => (
-              <div
-                key={a.title}
-                className="grid grid-cols-[3.2rem_1fr] items-center gap-4.5 bg-navy-700 px-5.5 py-5"
-              >
-                <span className="font-display text-[22px] font-bold text-champagne">
-                  {a.year}
-                </span>
-                <span>
-                  <span className="block text-[15.5px] leading-snug font-bold text-white">
-                    {a.title}
-                  </span>
-                  <span className="mt-1 block text-[13px] text-white/60">
-                    {a.student} · {a.level}
-                  </span>
-                </span>
+          <div className="mt-8 flex gap-9">
+            <div>
+              <div className="font-display text-[34px] leading-none font-medium text-white">
+                {achievements.length}
               </div>
-            ))}
+              <div className="mt-1.5 text-[12.5px] font-semibold text-white/55">
+                Prestasi tercatat
+              </div>
+            </div>
+            <div>
+              <div className="font-display text-[34px] leading-none font-medium text-white">
+                {internationalCount}
+              </div>
+              <div className="mt-1.5 text-[12.5px] font-semibold text-white/55">
+                Tingkat internasional
+              </div>
+            </div>
           </div>
 
           <Link
             href="/achievements"
-            className="mt-6 inline-block font-bold text-champagne transition-colors hover:text-white"
+            className="mt-7 inline-block font-bold text-champagne transition-colors hover:text-white"
           >
             Semua prestasi siswa →
           </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-3.5">
-          <div className="relative h-64 w-full overflow-hidden rounded-2xl">
+          <div className="relative h-72 w-full overflow-hidden rounded-2xl">
             <Image
               src={photos.robotThailand.src}
               alt={photos.robotThailand.alt}
@@ -68,28 +75,10 @@ export function AchievementsSection() {
               className="object-cover"
             />
           </div>
-          <div className="relative mt-9 h-64 w-full overflow-hidden rounded-2xl">
+          <div className="relative mt-9 h-72 w-full overflow-hidden rounded-2xl">
             <Image
               src={photos.achievements.src}
               alt={photos.achievements.alt}
-              fill
-              sizes="(min-width: 768px) 28vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-44 w-full overflow-hidden rounded-2xl">
-            <Image
-              src={photos.lksBodyRepair.src}
-              alt={photos.lksBodyRepair.alt}
-              fill
-              sizes="(min-width: 768px) 28vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="relative mt-9 h-44 w-full overflow-hidden rounded-2xl">
-            <Image
-              src={photos.literacyOjk.src}
-              alt={photos.literacyOjk.alt}
               fill
               sizes="(min-width: 768px) 28vw, 50vw"
               className="object-cover"

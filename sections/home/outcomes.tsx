@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { graduateOutcomes } from "@/lib/data/industry";
 import { photos } from "@/lib/media";
 
 /**
@@ -24,9 +23,13 @@ import { photos } from "@/lib/media";
  * bergaris terbaca seperti tabel data.
  *
  * Sekarang: judul berdiri sendiri di atas, tiga foto jadi kartu ber-radius
- * sebaris dengan tinggi sama, dan rekaman penempatan memakai kartu
- * berkelompok yang sama dengan Prestasi/Kelas Industri — hanya versi
- * terangnya.
+ * sebaris dengan tinggi sama.
+ *
+ * 31 Jul 2026 (klien: "hapus tabel tahun-tahun" + "terlalu banyak elemen
+ * card"): daftar "Rekaman peristiwa" (`graduateOutcomes`, kartu berkelompok
+ * ber-badge-tahun di bawah tiga foto ini) DIHAPUS. Tiga foto alumni di atas
+ * tetap — itu tiga cerita berbeda dengan fotonya sendiri, bukan daftar
+ * tahun berulang.
  *
  * TODO(aset D1): art direction meminta potret 4:5 environmental. Tiga foto
  * alumni yang ada semuanya LANDSCAPE dan kecil (789×586, 1024×554,
@@ -90,24 +93,6 @@ export function OutcomesSection() {
               <p className="px-5 py-4 text-[13.5px] leading-relaxed text-slate-blue">
                 {caption}
               </p>
-            </li>
-          ))}
-        </ul>
-
-        {/* Rekaman peristiwa — kartu berkelompok, kembaran terang dari
-            daftar di Prestasi & Kelas Industri. */}
-        <ul className="mt-3.5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
-          {graduateOutcomes.map((o) => (
-            <li
-              key={o.headline}
-              className="grid grid-cols-[5.5rem_1fr] items-baseline gap-4.5 bg-white px-5.5 py-5"
-            >
-              <span className="text-[13px] leading-snug font-bold text-bronze">
-                {o.year}
-              </span>
-              <span className="text-[15.5px] leading-snug font-semibold text-ink">
-                {o.headline}
-              </span>
             </li>
           ))}
         </ul>

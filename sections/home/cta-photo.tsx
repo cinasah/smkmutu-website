@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { photos } from "@/lib/media";
 
@@ -17,17 +16,25 @@ import { photos } from "@/lib/media";
  * 2025/2026, and its second wave already closed 13 Jul 2025 per that same
  * file). Dropped the specific year claim rather than asserting an
  * enrollment cycle nobody has confirmed is open.
+ *
+ * Background is a CSS `background-attachment: fixed` band, not `next/image`
+ * — the fixed-while-scrolling effect (matched to smkmuh1kepanjen.sch.id's
+ * closing band) only works on a CSS background-image; an `<img>` (even
+ * `fill`) can't attach to the viewport instead of the page. The photo layer
+ * is a separate `aria-hidden` div, not a wrapper around the real content —
+ * putting `role="img"` on a div that also contains the heading and the two
+ * CTA links would hide those links from assistive tech (a `role="img"`
+ * element's descendants aren't exposed individually). The photo is
+ * decorative backdrop here; the heading/copy already carry the meaning.
  */
 export function CtaPhoto() {
   return (
     <section className="container-hp py-16 md:py-24">
       <div className="relative flex min-h-80 items-center overflow-hidden rounded-[24px]">
-        <Image
-          src={photos.campusCeremony.src}
-          alt={photos.campusCeremony.alt}
-          fill
-          sizes="100vw"
-          className="object-cover"
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${photos.campusCeremony.src})` }}
+          className="absolute inset-0 bg-fixed bg-cover bg-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(16,26,69,.95)_10%,rgba(16,26,69,.55)_100%)]" />
         <div className="relative max-w-xl p-8 text-white sm:p-13">

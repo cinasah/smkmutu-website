@@ -61,6 +61,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Tentang",
+    href: "/about",
     columns: [
       {
         title: "Profil Sekolah",
@@ -115,6 +116,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Program",
+    href: "/jurusan",
     columns: [
       {
         title: "Akademik",
@@ -169,6 +171,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Layanan",
+    href: "/layanan",
     columns: [
       {
         title: "Layanan Siswa",
@@ -253,6 +256,7 @@ export const navigation: NavItem[] = [
   },
   {
     label: "Prestasi",
+    href: "/achievements",
     columns: [
       {
         title: "Robotik & internasional",

@@ -8,6 +8,7 @@ import {
 } from "@/components/layout/social-icons";
 import { site } from "@/lib/site";
 import { campuses } from "@/lib/data/school-record";
+import { photos } from "@/lib/media";
 
 /**
  * Redesign beranda (30 Jul 2026), dibangun ulang mengikuti footer
@@ -24,6 +25,18 @@ import { campuses } from "@/lib/data/school-record";
  * - Formulir newsletter versi lama DIHAPUS (tidak ada di Home.dc.html, dan
  *   AGENTS.md sendiri menandai semua form situs ini simulasi/`setTimeout`
  *   — bukan fitur yang perlu dipertahankan demi kecocokan piksel).
+ *
+ * Band foto (31 Jul 2026): `band-navy` (warna solid) diganti foto
+ * `background-attachment: fixed` — treatment yang sama dengan cta-photo.tsx
+ * dan industry.tsx, dipasang di sini karena footer dirender sekali di
+ * `app/layout.tsx` dan otomatis berlaku di SEMUA halaman (bukan cuma
+ * beranda). `photos.titanium` dipakai — bukan foto yang sudah dipakai
+ * kedua section lain itu — supaya identitas gedungnya jadi penanda footer
+ * yang konsisten di seluruh situs. Layer foto adalah div `aria-hidden`
+ * terpisah dari konten (bukan pembungkusnya) dengan alasan yang sama
+ * persis seperti catatan di cta-photo.tsx: menaruh `role="img"` pada div
+ * yang juga berisi navigasi/kontak asli akan menyembunyikan tautan itu
+ * dari assistive tech.
  */
 const navLinks = [
   { label: "Beranda", href: "/" },
@@ -48,8 +61,14 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="band-navy">
-      <div className="container-hp">
+    <footer className="relative overflow-hidden text-white">
+      <div
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${photos.titanium.src})` }}
+        className="absolute inset-0 bg-fixed bg-cover bg-center"
+      />
+      <div className="absolute inset-0 bg-navy-900/92" />
+      <div className="container-hp relative">
         <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <Logo dark />
